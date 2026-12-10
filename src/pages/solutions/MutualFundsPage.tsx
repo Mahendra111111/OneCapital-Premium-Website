@@ -13,6 +13,10 @@ import {
 } from 'lucide-react';
 import { MutualFundCalculatorEmbed } from '@/src/components/calculators/MutualFundCalculatorEmbed';
 import { ScrollFade } from '@/src/components/motion/ScrollFade';
+import {
+  TopPerformingFundsSection,
+  TypesOfEquityFundsSection,
+} from '@/src/components/sections/solutions/MutualFundEquitySections';
 import { SolutionsBreadcrumb } from '@/src/components/sections/solutions/shared/SolutionsBreadcrumb';
 import { Button, Container, DisplayHeading } from '@/src/components/ui';
 import { getProductById } from '@/src/data/products';
@@ -94,6 +98,7 @@ const CATEGORIES = [
     name: 'Equity Funds',
     description: 'Invest in equities; values may fluctuate.',
     tag: 'Growth',
+    href: '#types-of-equity-funds',
   },
   {
     name: 'Debt Funds',
@@ -105,7 +110,7 @@ const CATEGORIES = [
     description: 'Mix asset classes with varying risk profiles.',
     tag: 'Balanced',
   },
-];
+] as const;
 
 export default function MutualFundsPage() {
   const product = getProductById('mutual-funds');
@@ -226,33 +231,48 @@ export default function MutualFundsPage() {
                   </div>
 
                   <div className="mt-6 space-y-4">
-                    {CATEGORIES.map((category) => (
-                      <div
-                        key={category.name}
-                        className="group relative flex items-start gap-4 rounded-2xl border border-white/10 bg-[#262626] p-4 transition-all duration-300 hover:bg-[#2b2b2b] hover:border-white/20"
-                      >
-                        {/* Sleek white accent strip */}
-                        <span className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-white transition-transform duration-300 group-hover:scale-y-110" />
+                    {CATEGORIES.map((category) => {
+                      const content = (
+                        <>
+                          <span className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-white transition-transform duration-300 group-hover:scale-y-110" />
 
-                        <div className="mt-0.5 ml-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-white border border-white/10">
-                          <CheckCircle2 className="h-4 w-4" />
-                        </div>
-
-                        <div className="flex-1 pr-2">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h4 className="font-sans text-base font-semibold text-white">
-                              {category.name}
-                            </h4>
-                            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-[0.12em] text-white/80 border border-white/10">
-                              {category.tag}
-                            </span>
+                          <div className="mt-0.5 ml-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-white border border-white/10">
+                            <CheckCircle2 className="h-4 w-4" />
                           </div>
-                          <p className="mt-1 text-sm font-normal text-[#B3B3B3] leading-relaxed">
-                            {category.description}
-                          </p>
+
+                          <div className="flex-1 pr-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <h4 className="font-sans text-base font-semibold text-white">
+                                {category.name}
+                              </h4>
+                              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-[0.12em] text-white/80 border border-white/10">
+                                {category.tag}
+                              </span>
+                            </div>
+                            <p className="mt-1 text-sm font-normal text-[#B3B3B3] leading-relaxed">
+                              {category.description}
+                            </p>
+                          </div>
+                        </>
+                      );
+
+                      const className =
+                        'group relative flex items-start gap-4 rounded-2xl border border-white/10 bg-[#262626] p-4 transition-all duration-300 hover:bg-[#2b2b2b] hover:border-white/20';
+
+                      if ('href' in category && category.href) {
+                        return (
+                          <a key={category.name} href={category.href} className={className}>
+                            {content}
+                          </a>
+                        );
+                      }
+
+                      return (
+                        <div key={category.name} className={className}>
+                          {content}
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               </ScrollFade>
@@ -260,7 +280,11 @@ export default function MutualFundsPage() {
           </Container>
         </section>
 
-        {/* ─── SECTION 2: MUTUAL FUND CALCULATORS (Replaces Advantages Section) ─── */}
+        <TypesOfEquityFundsSection />
+
+        <TopPerformingFundsSection />
+
+        {/* ─── SECTION: MUTUAL FUND CALCULATORS ─── */}
         <section className="relative border-b border-white/10 py-16 sm:py-20 lg:py-28">
           <Container className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
             <ScrollFade>

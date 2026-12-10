@@ -22,6 +22,7 @@ import PortfolioManagementPage from './pages/solutions/PortfolioManagementPage';
 import RiskWealthArchitecturePage from './pages/solutions/RiskWealthArchitecturePage';
 import ProductPage from './pages/solutions/ProductPage';
 import MutualFundsPage from './pages/solutions/MutualFundsPage';
+import EquityFundTypePage from './pages/solutions/EquityFundTypePage';
 import PmsAifPage from './pages/solutions/PmsAifPage';
 import NotFound from './pages/NotFound';
 
@@ -39,6 +40,7 @@ const router = createBrowserRouter([
       { path: 'solutions/risk-wealth-architecture', element: <Navigate to="/solutions/wealth-management" replace /> },
       { path: 'solutions/intelligence-oversight', element: <Navigate to="/solutions/investment-advisory" replace /> },
       { path: 'solutions/mutual-funds', element: <MutualFundsPage /> },
+      { path: 'solutions/mutual-funds/equity/:slug', element: <EquityFundTypePage /> },
       { path: 'mutual-funds', element: <Navigate to="/solutions/mutual-funds" replace /> },
       { path: 'solutions/pms-aif', element: <PmsAifPage /> },
       { path: 'solutions/pms', element: <Navigate to="/solutions/pms-aif" replace /> },

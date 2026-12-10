@@ -10,4 +10,13 @@ export default defineConfig({
       '@': path.resolve(__dirname, '.'),
     },
   },
+  server: {
+    proxy: {
+      '/mfnav-api': {
+        target: 'https://mfnav.in',
+        changeOrigin: true,
+        rewrite: (requestPath) => requestPath.replace(/^\/mfnav-api/, ''),
+      },
+    },
+  },
 });

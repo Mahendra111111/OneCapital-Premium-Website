@@ -1,5 +1,9 @@
 {
   "rewrites": [
+    {
+      "source": "/mfnav-api/:path*",
+      "destination": "https://mfnav.in/:path*"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
