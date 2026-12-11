@@ -48,12 +48,12 @@ export function PmsAifHeroSchemesCard() {
   const columns = tab === 'pms' ? PMS_COLUMNS : AIF_COLUMNS;
 
   return (
-    <div className="relative rounded-3xl border border-white/10 bg-[#1D1D1D] p-5 sm:p-7 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-        <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#757575]">
+    <div className="relative rounded-3xl border border-black/10 bg-white p-5 sm:p-7 text-black shadow-[0_12px_40px_rgba(0,0,0,0.18)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
+        <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#5C5C5C]">
           PMS / AIF Schemes
         </span>
-        <span className="rounded-full border border-white/10 bg-[#262626] px-3 py-1 font-mono text-[11px] font-semibold text-white/90">
+        <span className="rounded-full border border-black/10 bg-[#F0F0F0] px-3 py-1 font-mono text-[11px] font-semibold text-[#1A1A1A]">
           APRN: {COMPANY.apmiRegistrationNo}
         </span>
       </div>
@@ -72,8 +72,8 @@ export function PmsAifHeroSchemesCard() {
             className={cn(
               'rounded-full border px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.14em] transition-colors',
               tab === item.id
-                ? 'border-white bg-white text-black'
-                : 'border-white/20 bg-white/5 text-white/80 hover:border-white/40 hover:text-white',
+                ? 'border-black bg-black text-white'
+                : 'border-black/15 bg-[#F7F7F7] text-[#3A3A3A] hover:border-black/40 hover:text-black',
             )}
           >
             {item.label}
@@ -92,7 +92,7 @@ export function PmsAifHeroSchemesCard() {
         />
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-[#757575]">
+      <p className="mt-4 text-[11px] leading-relaxed text-[#6B6B6B]">
         {PMS_AIF_SCHEME_DISCLAIMER}
       </p>
     </div>

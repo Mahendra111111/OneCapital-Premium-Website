@@ -27,7 +27,7 @@ type SortableReturnsTableProps = {
   className?: string;
   defaultSortKey?: SortableReturnKey;
   defaultDirection?: 'asc' | 'desc';
-  /** Nested inside a parent card — no outer chrome. */
+  /** Nested inside a parent card — lighter inner chrome. */
   variant?: 'default' | 'embedded';
 };
 
@@ -88,14 +88,14 @@ export function SortableReturnsTable({
     <div
       className={cn(
         embedded
-          ? 'overflow-hidden rounded-2xl border border-white/10 bg-[#262626]'
-          : 'overflow-hidden rounded-3xl border border-white/10 bg-[#1D1D1D] shadow-[0_4px_24px_rgba(0,0,0,0.35)]',
+          ? 'overflow-hidden rounded-2xl border border-black/10 bg-white'
+          : 'overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_4px_24px_rgba(0,0,0,0.12)]',
         className,
       )}
     >
       <div
         className={cn(
-          'hidden border-b border-white/10 text-[10px] font-mono uppercase tracking-[0.14em] text-[#757575] sm:grid sm:gap-x-2',
+          'hidden border-b border-black/10 bg-[#F7F7F7] text-[10px] font-mono uppercase tracking-[0.14em] text-[#5C5C5C] sm:grid sm:gap-x-2',
           embedded ? 'px-3 py-2.5' : 'px-5 py-3.5 sm:px-6 sm:gap-x-4 text-[11px]',
           gridClass,
         )}
@@ -107,6 +107,7 @@ export function SortableReturnsTable({
             label={column.label}
             active={sortKey === column.key}
             direction={direction}
+            theme="light"
             onAsc={() => {
               if (sortKey === column.key && direction === 'asc') {
                 setDirection('desc');
@@ -127,7 +128,7 @@ export function SortableReturnsTable({
         ))}
       </div>
 
-      <ul className="divide-y divide-white/10">
+      <ul className="divide-y divide-black/10">
         {sorted.map((row, index) => (
           <li
             key={row.id}
@@ -140,7 +141,7 @@ export function SortableReturnsTable({
             <div className="min-w-0 flex items-start gap-2.5">
               <span
                 className={cn(
-                  'mt-0.5 flex shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#1D1D1D] font-mono text-white/70',
+                  'mt-0.5 flex shrink-0 items-center justify-center rounded-full border border-black/10 bg-[#F0F0F0] font-mono text-[#5C5C5C]',
                   embedded ? 'h-6 w-6 text-[10px]' : 'h-7 w-7 text-[11px]',
                 )}
               >
@@ -149,14 +150,14 @@ export function SortableReturnsTable({
               <div className="min-w-0">
                 <p
                   className={cn(
-                    'font-semibold leading-snug text-white',
+                    'font-semibold leading-snug text-black',
                     embedded ? 'text-xs' : 'text-sm',
                   )}
                 >
                   {row.name}
                 </p>
                 {row.subtitle ? (
-                  <p className="mt-0.5 truncate text-[11px] text-[#757575]">{row.subtitle}</p>
+                  <p className="mt-0.5 truncate text-[11px] text-[#6B6B6B]">{row.subtitle}</p>
                 ) : null}
               </div>
             </div>
@@ -196,16 +197,16 @@ function MetricCell({
 }) {
   return (
     <div className="flex items-center justify-between sm:block sm:text-right">
-      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#757575] sm:hidden">
+      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6B6B6B] sm:hidden">
         {label}
       </span>
       <span
         className={cn(
           'font-mono tabular-nums',
           compact ? 'text-xs' : 'text-sm',
-          emphasize ? 'font-semibold text-white' : 'text-white/85',
-          tone != null && tone > 0 && 'text-emerald-400/90',
-          tone != null && tone < 0 && 'text-rose-400/90',
+          emphasize ? 'font-semibold text-black' : 'text-[#1A1A1A]',
+          tone != null && tone > 0 && 'text-emerald-700',
+          tone != null && tone < 0 && 'text-rose-700',
         )}
       >
         {value}

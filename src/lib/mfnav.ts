@@ -58,13 +58,17 @@ async function sleep(ms: number): Promise<void> {
 }
 
 async function mfnavFetch<T>(path: string, attempt = 1): Promise<T> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 25_000);
+
   try {
     const response = await fetch(`${MFNAV_BASE}${path}`, {
       headers: { Accept: 'application/json' },
+      signal: controller.signal,
     });
     if (response.status === 429 || response.status >= 500) {
       if (attempt < 4) {
-        await sleep(350 * attempt * attempt);
+        await sleep(450 * attempt * attempt);
         return mfnavFetch<T>(path, attempt + 1);
       }
       throw new Error(`mfnav request failed (${response.status}) for ${path}`);
@@ -78,12 +82,19 @@ async function mfnavFetch<T>(path: string, attempt = 1): Promise<T> {
     const retriable =
       message.includes('Failed to fetch') ||
       message.includes('NetworkError') ||
-      message.includes('fetch');
+      message.includes('fetch') ||
+      message.includes('abort') ||
+      message.includes('AbortError') ||
+      message.includes('socket hang up') ||
+      message.includes('ECONNRESET') ||
+      message.includes('ETIMEDOUT');
     if (retriable && attempt < 4) {
-      await sleep(400 * attempt * attempt);
+      await sleep(500 * attempt * attempt);
       return mfnavFetch<T>(path, attempt + 1);
     }
     throw error instanceof Error ? error : new Error(message);
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -216,7 +227,7 @@ export async function enrichSchemesWithMetrics(
 ): Promise<EnrichedFundRow[]> {
   const sample = schemes.slice(0, limit);
 
-  const details = await mapPool(sample, 3, async (scheme) => {
+  const details = await mapPool(sample, 2, async (scheme) => {
     try {
       const detail = await mfnavFetch<MfnavFundDetail>(`/api/funds/${scheme.scheme_code}`);
       const metrics = detail.daily_metrics ?? {};
@@ -455,7 +466,7 @@ export async function loadEquityCategoryFundTable(
     );
   }
 
-  const rows = await enrichSchemesWithMetrics(schemes, 18);
+  const rows = await enrichSchemesWithMetrics(schemes, 12);
   const asOf = rows.find((row) => row.navDate)?.navDate ?? null;
 
   if (typeof sessionStorage !== 'undefined') {

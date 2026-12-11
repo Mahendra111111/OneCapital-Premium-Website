@@ -248,8 +248,8 @@ export default function EquityFundTypePage() {
 
             <div className="mt-8">
               {loadState.status === 'loading' ? (
-                <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1D1D1D] px-5 py-8 text-sm text-[#B3B3B3]">
-                  <LoaderCircle className="h-5 w-5 animate-spin" />
+                <div className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white px-5 py-8 text-sm text-[#3A3A3A] shadow-[0_4px_24px_rgba(0,0,0,0.12)]">
+                  <LoaderCircle className="h-5 w-5 animate-spin text-black" />
                   Loading live schemes from mfnav.in…
                 </div>
               ) : null}

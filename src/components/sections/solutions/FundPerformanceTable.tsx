@@ -93,13 +93,13 @@ function FundTableWithNav({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-3xl border border-white/10 bg-[#1D1D1D] shadow-[0_4px_24px_rgba(0,0,0,0.35)]',
+        'overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_4px_24px_rgba(0,0,0,0.12)]',
         className,
       )}
     >
       <div
         className={cn(
-          'hidden border-b border-white/10 px-5 py-3.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#757575] lg:grid lg:gap-x-4 lg:px-6',
+          'hidden border-b border-black/10 bg-[#F7F7F7] px-5 py-3.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#5C5C5C] lg:grid lg:gap-x-4 lg:px-6',
           gridClass,
         )}
       >
@@ -110,6 +110,7 @@ function FundTableWithNav({
           label="1Y"
           active={sortKey === 'cagr1y'}
           direction={direction}
+          theme="light"
           onAsc={() => {
             if (sortKey === 'cagr1y' && direction === 'asc') {
               setDirection('desc');
@@ -131,6 +132,7 @@ function FundTableWithNav({
           label="3Y"
           active={sortKey === 'cagr3y'}
           direction={direction}
+          theme="light"
           onAsc={() => {
             if (sortKey === 'cagr3y' && direction === 'asc') {
               setDirection('desc');
@@ -152,6 +154,7 @@ function FundTableWithNav({
           label="5Y"
           active={sortKey === 'cagr5y'}
           direction={direction}
+          theme="light"
           onAsc={() => {
             if (sortKey === 'cagr5y' && direction === 'asc') {
               setDirection('desc');
@@ -171,7 +174,7 @@ function FundTableWithNav({
         />
       </div>
 
-      <ul className="divide-y divide-white/10">
+      <ul className="divide-y divide-black/10">
         {sorted.map((row, index) => (
           <li
             key={row.schemeCode}
@@ -181,14 +184,14 @@ function FundTableWithNav({
             )}
           >
             <div className="min-w-0 flex items-start gap-3">
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#262626] font-mono text-[11px] text-white/70">
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-black/10 bg-[#F0F0F0] font-mono text-[11px] text-[#5C5C5C]">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold leading-snug text-white">
+                <p className="text-sm font-semibold leading-snug text-black">
                   {displaySchemeName(row.schemeName)}
                 </p>
-                <p className="mt-1 truncate text-xs text-[#757575]">
+                <p className="mt-1 truncate text-xs text-[#6B6B6B]">
                   {row.fundHouse}
                   {row.subCategory ? ` · ${row.subCategory}` : ''}
                 </p>
@@ -220,15 +223,15 @@ function MetricCell({
 }) {
   return (
     <div className="flex items-center justify-between lg:block lg:text-right">
-      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#757575] lg:hidden">
+      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6B6B6B] lg:hidden">
         {label}
       </span>
       <span
         className={cn(
           'font-mono text-sm tabular-nums',
-          emphasize ? 'font-semibold text-white' : 'text-white/85',
-          tone != null && tone > 0 && 'text-emerald-400/90',
-          tone != null && tone < 0 && 'text-rose-400/90',
+          emphasize ? 'font-semibold text-black' : 'text-[#1A1A1A]',
+          tone != null && tone > 0 && 'text-emerald-700',
+          tone != null && tone < 0 && 'text-rose-700',
         )}
       >
         {value}

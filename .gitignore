@@ -2,6 +2,7 @@ node_modules/
 build/
 dist/
 coverage/
+.github/context-mode/
 .DS_Store
 *.log
 .env*

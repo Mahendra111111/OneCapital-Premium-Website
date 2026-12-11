@@ -11,10 +11,23 @@ export default defineConfig({
     },
   },
   server: {
+    // Context-mode / agent session files rewrite often; watching them forces full page reloads
+    // that abort in-flight mfnav fetches and leave tables stuck on "Loading…".
+    watch: {
+      ignored: [
+        '**/.github/context-mode/**',
+        '**/agent-transcripts/**',
+        '**/agent-tools/**',
+        '**/.cursor/**',
+      ],
+    },
     proxy: {
       '/mfnav-api': {
         target: 'https://mfnav.in',
         changeOrigin: true,
+        secure: true,
+        timeout: 60_000,
+        proxyTimeout: 60_000,
         rewrite: (requestPath) => requestPath.replace(/^\/mfnav-api/, ''),
       },
     },
