@@ -23,8 +23,10 @@ import {
 import { COMPANY } from '@/src/data/company';
 import { usePageSeo } from '@/src/hooks/usePageSeo';
 import {
+  clearFundTableCache,
   formatPct,
   loadEquityCategoryFundTable,
+  peekFundTableCache,
   type EnrichedFundRow,
 } from '@/src/lib/mfnav';
 import { buildServiceJsonLd } from '@/src/lib/seo';
@@ -38,12 +40,28 @@ type LoadState =
       schemeCount: number;
       asOf: string | null;
       fromCache: boolean;
+      refreshing?: boolean;
     };
+
+function initialCategoryState(slug: string): LoadState {
+  const cached = peekFundTableCache(slug);
+  if (!cached) return { status: 'loading' };
+  return {
+    status: 'ready',
+    rows: cached.rows,
+    schemeCount: cached.schemeCount,
+    asOf: cached.asOf,
+    fromCache: true,
+    refreshing: true,
+  };
+}
 
 export default function EquityFundTypePage() {
   const { slug = '' } = useParams();
   const fundType = getEquityFundTypeBySlug(slug);
-  const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' });
+  const [loadState, setLoadState] = useState<LoadState>(() =>
+    fundType ? initialCategoryState(fundType.slug) : { status: 'loading' },
+  );
   const [reloadToken, setReloadToken] = useState(0);
 
   usePageSeo({
@@ -72,9 +90,36 @@ export default function EquityFundTypePage() {
   useEffect(() => {
     if (!fundType) return;
     let cancelled = false;
-    setLoadState({ status: 'loading' });
+    const force = reloadToken > 0;
+    const cached = peekFundTableCache(fundType.slug);
 
-    loadEquityCategoryFundTable(fundType.slug, fundType.mfnav)
+    if (cached && !force) {
+      setLoadState({
+        status: 'ready',
+        rows: cached.rows,
+        schemeCount: cached.schemeCount,
+        asOf: cached.asOf,
+        fromCache: true,
+        refreshing: true,
+      });
+    } else if (!cached) {
+      setLoadState({ status: 'loading' });
+    }
+
+    loadEquityCategoryFundTable(fundType.slug, fundType.mfnav, {
+      force,
+      onUpdate: (result) => {
+        if (cancelled) return;
+        setLoadState({
+          status: 'ready',
+          rows: result.rows,
+          schemeCount: result.schemeCount,
+          asOf: result.asOf,
+          fromCache: false,
+          refreshing: false,
+        });
+      },
+    })
       .then((result) => {
         if (cancelled) return;
         setLoadState({
@@ -83,16 +128,20 @@ export default function EquityFundTypePage() {
           schemeCount: result.schemeCount,
           asOf: result.asOf,
           fromCache: result.fromCache,
+          refreshing: result.fromCache,
         });
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        setLoadState({
-          status: 'error',
-          message:
-            error instanceof Error
-              ? error.message
-              : 'Unable to load live fund data right now.',
+        setLoadState((prev) => {
+          if (prev.status === 'ready') return { ...prev, refreshing: false };
+          return {
+            status: 'error',
+            message:
+              error instanceof Error
+                ? error.message
+                : 'Unable to load live fund data right now.',
+          };
         });
       });
 
@@ -231,11 +280,7 @@ export default function EquityFundTypePage() {
                 <button
                   type="button"
                   onClick={() => {
-                    try {
-                      sessionStorage.removeItem(`oc:mfnav:equity:${fundType.slug}:v1`);
-                    } catch {
-                      // ignore
-                    }
+                    clearFundTableCache(fundType.slug);
                     setReloadToken((value) => value + 1);
                   }}
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-mono uppercase tracking-[0.14em] text-white/85 transition-colors hover:border-white hover:bg-white hover:text-black"
@@ -268,11 +313,7 @@ export default function EquityFundTypePage() {
                     type="button"
                     className="mt-4 inline-flex items-center gap-2 rounded-full border border-rose-200/40 px-4 py-2 text-xs font-mono uppercase tracking-[0.14em] text-rose-50 transition-colors hover:bg-rose-100 hover:text-black"
                     onClick={() => {
-                      try {
-                        sessionStorage.removeItem(`oc:mfnav:equity:${fundType.slug}:v1`);
-                      } catch {
-                        // ignore
-                      }
+                      clearFundTableCache(fundType.slug);
                       setReloadToken((value) => value + 1);
                     }}
                   >

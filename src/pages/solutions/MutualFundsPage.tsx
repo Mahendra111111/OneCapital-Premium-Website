@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -19,8 +20,10 @@ import {
 } from '@/src/components/sections/solutions/MutualFundEquitySections';
 import { SolutionsBreadcrumb } from '@/src/components/sections/solutions/shared/SolutionsBreadcrumb';
 import { Button, Container, DisplayHeading } from '@/src/components/ui';
+import { ALL_EQUITY_FUND_TYPES } from '@/src/data/equity-fund-types';
 import { getProductById } from '@/src/data/products';
 import { usePageSeo } from '@/src/hooks/usePageSeo';
+import { prefetchMutualFundTables } from '@/src/lib/mfnav';
 import { buildServiceJsonLd } from '@/src/lib/seo';
 
 // Exact Why Choose One Capital pillars from the blueprint - Clean Black & White with thin borders
@@ -114,6 +117,12 @@ const CATEGORIES = [
 
 export default function MutualFundsPage() {
   const product = getProductById('mutual-funds');
+
+  useEffect(() => {
+    prefetchMutualFundTables(
+      ALL_EQUITY_FUND_TYPES.map((type) => ({ slug: type.slug, query: type.mfnav })),
+    );
+  }, []);
 
   usePageSeo({
     title: product?.seoTitle ?? 'Mutual Funds | ONE CAPITAL',

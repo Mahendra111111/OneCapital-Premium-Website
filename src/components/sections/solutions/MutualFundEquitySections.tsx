@@ -9,7 +9,9 @@ import {
   equityFundTypePath,
 } from '@/src/data/mutual-funds-page';
 import {
+  clearFundTableCache,
   loadTopEquityPerformers,
+  peekFundTableCache,
   type EnrichedFundRow,
 } from '@/src/lib/mfnav';
 import { cn } from '@/src/lib/utils';
@@ -121,17 +123,55 @@ type TopLoadState =
       rows: EnrichedFundRow[];
       asOf: string | null;
       fromCache: boolean;
+      refreshing?: boolean;
     };
 
+function initialTopState(): TopLoadState {
+  const cached = peekFundTableCache('top-equity-5');
+  if (!cached) return { status: 'loading' };
+  return {
+    status: 'ready',
+    rows: cached.rows,
+    asOf: cached.asOf,
+    fromCache: true,
+    refreshing: true,
+  };
+}
+
 export function TopPerformingFundsSection() {
-  const [loadState, setLoadState] = useState<TopLoadState>({ status: 'loading' });
+  const [loadState, setLoadState] = useState<TopLoadState>(initialTopState);
   const [reloadToken, setReloadToken] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    setLoadState({ status: 'loading' });
+    const force = reloadToken > 0;
+    const cached = peekFundTableCache('top-equity-5');
 
-    loadTopEquityPerformers(5)
+    if (cached && !force) {
+      setLoadState({
+        status: 'ready',
+        rows: cached.rows,
+        asOf: cached.asOf,
+        fromCache: true,
+        refreshing: true,
+      });
+    } else if (!cached) {
+      setLoadState({ status: 'loading' });
+    }
+
+    loadTopEquityPerformers(5, {
+      force,
+      onUpdate: (result) => {
+        if (cancelled) return;
+        setLoadState({
+          status: 'ready',
+          rows: result.rows,
+          asOf: result.asOf,
+          fromCache: false,
+          refreshing: false,
+        });
+      },
+    })
       .then((result) => {
         if (cancelled) return;
         setLoadState({
@@ -139,16 +179,20 @@ export function TopPerformingFundsSection() {
           rows: result.rows,
           asOf: result.asOf,
           fromCache: result.fromCache,
+          refreshing: result.fromCache,
         });
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        setLoadState({
-          status: 'error',
-          message:
-            error instanceof Error
-              ? error.message
-              : 'Unable to load live fund performance right now.',
+        setLoadState((prev) => {
+          if (prev.status === 'ready') return { ...prev, refreshing: false };
+          return {
+            status: 'error',
+            message:
+              error instanceof Error
+                ? error.message
+                : 'Unable to load live fund performance right now.',
+          };
         });
       });
 
@@ -185,11 +229,7 @@ export function TopPerformingFundsSection() {
               <button
                 type="button"
                 onClick={() => {
-                  try {
-                    sessionStorage.removeItem('oc:mfnav:equity:top-equity-5:v1');
-                  } catch {
-                    // ignore
-                  }
+                  clearFundTableCache('top-equity-5');
                   setReloadToken((value) => value + 1);
                 }}
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-mono uppercase tracking-[0.14em] text-white/85 transition-colors hover:border-white hover:bg-white hover:text-black"

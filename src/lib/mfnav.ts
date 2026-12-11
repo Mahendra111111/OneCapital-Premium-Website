@@ -46,6 +46,14 @@ export type EnrichedFundRow = {
   source: 'mfnav.in';
 };
 
+export type FundTableResult = {
+  rows: EnrichedFundRow[];
+  schemeCount: number;
+  asOf: string | null;
+  fromCache: boolean;
+  highlights?: string[];
+};
+
 type Paginated<T> = {
   results: T[];
   total: number;
@@ -53,13 +61,27 @@ type Paginated<T> = {
   page_size: number;
 };
 
+type CachePayload = {
+  savedAt: number;
+  schemeCount: number;
+  rows: EnrichedFundRow[];
+  asOf: string | null;
+  highlights?: string[];
+};
+
+/** Stale-but-usable window — paint instantly, revalidate in background. */
+const CACHE_STALE_MS = 24 * 60 * 60 * 1000;
+
+const memoryCache = new Map<string, CachePayload>();
+const inflight = new Map<string, Promise<FundTableResult>>();
+
 async function sleep(ms: number): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function mfnavFetch<T>(path: string, attempt = 1): Promise<T> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 25_000);
+  const timeoutId = setTimeout(() => controller.abort(), 18_000);
 
   try {
     const response = await fetch(`${MFNAV_BASE}${path}`, {
@@ -67,8 +89,8 @@ async function mfnavFetch<T>(path: string, attempt = 1): Promise<T> {
       signal: controller.signal,
     });
     if (response.status === 429 || response.status >= 500) {
-      if (attempt < 4) {
-        await sleep(450 * attempt * attempt);
+      if (attempt < 3) {
+        await sleep(350 * attempt * attempt);
         return mfnavFetch<T>(path, attempt + 1);
       }
       throw new Error(`mfnav request failed (${response.status}) for ${path}`);
@@ -88,8 +110,8 @@ async function mfnavFetch<T>(path: string, attempt = 1): Promise<T> {
       message.includes('socket hang up') ||
       message.includes('ECONNRESET') ||
       message.includes('ETIMEDOUT');
-    if (retriable && attempt < 4) {
-      await sleep(500 * attempt * attempt);
+    if (retriable && attempt < 3) {
+      await sleep(400 * attempt * attempt);
       return mfnavFetch<T>(path, attempt + 1);
     }
     throw error instanceof Error ? error : new Error(message);
@@ -123,12 +145,85 @@ function isDirectPlan(scheme: MfnavScheme): boolean {
   return name.includes('direct');
 }
 
+function cacheKey(slug: string): string {
+  return `oc:mfnav:equity:${slug}:v2`;
+}
+
+function readPersisted(key: string): CachePayload | null {
+  if (typeof localStorage === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    return JSON.parse(raw) as CachePayload;
+  } catch {
+    return null;
+  }
+}
+
+function writePersisted(key: string, payload: CachePayload): void {
+  memoryCache.set(key, payload);
+  if (typeof localStorage === 'undefined') return;
+  try {
+    localStorage.setItem(key, JSON.stringify(payload));
+  } catch {
+    // quota — memory still works
+  }
+}
+
+function ageMs(payload: CachePayload): number {
+  return Date.now() - payload.savedAt;
+}
+
+function isUsable(payload: CachePayload): boolean {
+  return ageMs(payload) < CACHE_STALE_MS && payload.rows.length > 0;
+}
+
+/** Sync peek for instant first paint (memory → localStorage). */
+export function peekFundTableCache(slug: string): FundTableResult | null {
+  const key = cacheKey(slug);
+  const mem = memoryCache.get(key);
+  if (mem && isUsable(mem)) {
+    return {
+      rows: mem.rows,
+      schemeCount: mem.schemeCount,
+      asOf: mem.asOf,
+      fromCache: true,
+      highlights: mem.highlights,
+    };
+  }
+  const disk = readPersisted(key);
+  if (disk && isUsable(disk)) {
+    memoryCache.set(key, disk);
+    return {
+      rows: disk.rows,
+      schemeCount: disk.schemeCount,
+      asOf: disk.asOf,
+      fromCache: true,
+      highlights: disk.highlights,
+    };
+  }
+  return null;
+}
+
+export function clearFundTableCache(slug: string): void {
+  const key = cacheKey(slug);
+  memoryCache.delete(key);
+  inflight.delete(key);
+  try {
+    localStorage.removeItem(key);
+    sessionStorage.removeItem(key);
+    sessionStorage.removeItem(key.replace(':v2', ':v1'));
+  } catch {
+    // ignore
+  }
+}
+
 async function fetchAllCategoryFunds(
   slug: string,
   options: { maxPages?: number; pageSize?: number } = {},
 ): Promise<MfnavScheme[]> {
-  const pageSize = options.pageSize ?? 250;
-  const maxPages = options.maxPages ?? 12;
+  const pageSize = options.pageSize ?? 100;
+  const maxPages = options.maxPages ?? 1;
   let page = 1;
   const out: MfnavScheme[] = [];
 
@@ -146,7 +241,7 @@ async function fetchAllCategoryFunds(
 
 async function fetchSearchFunds(query: string): Promise<MfnavScheme[]> {
   const data = await mfnavFetch<Paginated<MfnavScheme>>(
-    `/api/funds/search?q=${encodeURIComponent(query)}&page=1&page_size=250`,
+    `/api/funds/search?q=${encodeURIComponent(query)}&page=1&page_size=100`,
   );
   return data.results;
 }
@@ -221,13 +316,46 @@ function toPct(value: number | null | undefined): number | null {
   return value * 100;
 }
 
+function schemeToRow(scheme: MfnavScheme): EnrichedFundRow {
+  return {
+    schemeCode: scheme.scheme_code,
+    schemeName: scheme.scheme_name,
+    fundHouse: scheme.fund_house,
+    planType: scheme.plan_type ?? 'Direct',
+    category: scheme.category,
+    subCategory: scheme.sub_category,
+    nav: scheme.latest_nav ?? null,
+    navDate: scheme.latest_nav_date ?? null,
+    dayChangePct: scheme.latest_day_change_pct ?? null,
+    cagr1y: null,
+    cagr3y: null,
+    cagr5y: null,
+    source: 'mfnav.in',
+  };
+}
+
+function rankRows(details: EnrichedFundRow[]): EnrichedFundRow[] {
+  return [...details].sort((a, b) => {
+    const rank = (row: EnrichedFundRow) => {
+      if (row.cagr5y != null) return { tier: 0, value: row.cagr5y };
+      if (row.cagr3y != null) return { tier: 1, value: row.cagr3y };
+      if (row.cagr1y != null) return { tier: 2, value: row.cagr1y };
+      return { tier: 3, value: -999 };
+    };
+    const left = rank(a);
+    const right = rank(b);
+    if (left.tier !== right.tier) return left.tier - right.tier;
+    return right.value - left.value;
+  });
+}
+
 export async function enrichSchemesWithMetrics(
   schemes: MfnavScheme[],
-  limit = 24,
+  limit = 12,
 ): Promise<EnrichedFundRow[]> {
   const sample = schemes.slice(0, limit);
 
-  const details = await mapPool(sample, 2, async (scheme) => {
+  const details = await mapPool(sample, 4, async (scheme) => {
     try {
       const detail = await mfnavFetch<MfnavFundDetail>(`/api/funds/${scheme.scheme_code}`);
       const metrics = detail.daily_metrics ?? {};
@@ -250,49 +378,11 @@ export async function enrichSchemesWithMetrics(
         source: 'mfnav.in' as const,
       } satisfies EnrichedFundRow;
     } catch {
-      return {
-        schemeCode: scheme.scheme_code,
-        schemeName: scheme.scheme_name,
-        fundHouse: scheme.fund_house,
-        planType: scheme.plan_type ?? 'Direct',
-        category: scheme.category,
-        subCategory: scheme.sub_category,
-        nav: scheme.latest_nav ?? null,
-        navDate: scheme.latest_nav_date ?? null,
-        dayChangePct: scheme.latest_day_change_pct ?? null,
-        cagr1y: null,
-        cagr3y: null,
-        cagr5y: null,
-        source: 'mfnav.in' as const,
-      } satisfies EnrichedFundRow;
+      return schemeToRow(scheme);
     }
   });
 
-  return details.sort((a, b) => {
-    const rank = (row: EnrichedFundRow) => {
-      if (row.cagr5y != null) return { tier: 0, value: row.cagr5y };
-      if (row.cagr3y != null) return { tier: 1, value: row.cagr3y };
-      if (row.cagr1y != null) return { tier: 2, value: row.cagr1y };
-      return { tier: 3, value: -999 };
-    };
-    const left = rank(a);
-    const right = rank(b);
-    if (left.tier !== right.tier) return left.tier - right.tier;
-    return right.value - left.value;
-  });
-}
-
-type CachePayload = {
-  savedAt: number;
-  schemeCount: number;
-  rows: EnrichedFundRow[];
-  asOf: string | null;
-};
-
-const CACHE_TTL_MS = 4 * 60 * 60 * 1000;
-
-function cacheKey(slug: string): string {
-  return `oc:mfnav:equity:${slug}:v1`;
+  return rankRows(details);
 }
 
 const TOP_EQUITY_CATEGORY_SLUGS = [
@@ -300,91 +390,7 @@ const TOP_EQUITY_CATEGORY_SLUGS = [
   'equity-scheme-mid-cap-fund',
   'equity-scheme-small-cap-fund',
   'equity-scheme-flexi-cap-fund',
-  'equity-scheme-multi-cap-fund',
-  'equity-scheme-large-mid-cap-fund',
-  'equity-scheme-sectoral-fund',
-  'equity-scheme-thematic-fund',
-  'equity-scheme-elss-tax-saver-fund',
 ] as const;
-
-/** Live top equity performers for the main Mutual Funds snapshot table. */
-export async function loadTopEquityPerformers(limit = 5): Promise<{
-  rows: EnrichedFundRow[];
-  schemeCount: number;
-  asOf: string | null;
-  fromCache: boolean;
-  highlights: string[];
-}> {
-  const cacheId = `top-equity-${limit}`;
-  if (typeof sessionStorage !== 'undefined') {
-    try {
-      const raw = sessionStorage.getItem(cacheKey(cacheId));
-      if (raw) {
-        const parsed = JSON.parse(raw) as CachePayload & { highlights?: string[] };
-        if (Date.now() - parsed.savedAt < CACHE_TTL_MS) {
-          return {
-            rows: parsed.rows,
-            schemeCount: parsed.schemeCount,
-            asOf: parsed.asOf,
-            fromCache: true,
-            highlights: parsed.highlights ?? buildHighlights(parsed.rows),
-          };
-        }
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  const perCategory = await Promise.all(
-    TOP_EQUITY_CATEGORY_SLUGS.map(async (slug) => {
-      const schemes = await listSchemesForQuery(
-        {
-          categorySlugs: [slug],
-          nameExcludesAny: ['us ', 'usa', 'overseas', 'international', 'nasdaq', 's&p', 'japan'],
-        },
-        { maxPages: 1, pageSize: 100 },
-      );
-      return schemes.slice(0, 5);
-    }),
-  );
-
-  const byCode = new Map<number, MfnavScheme>();
-  for (const scheme of perCategory.flat()) {
-    byCode.set(scheme.scheme_code, scheme);
-  }
-
-  const sample = [...byCode.values()];
-  const ranked = await enrichSchemesWithMetrics(sample, Math.min(sample.length, 30));
-  const rows = ranked.filter((row) => row.cagr5y != null).slice(0, limit);
-  const asOf = rows.find((row) => row.navDate)?.navDate ?? null;
-  const highlights = buildHighlights(rows);
-
-  if (typeof sessionStorage !== 'undefined') {
-    try {
-      sessionStorage.setItem(
-        cacheKey(cacheId),
-        JSON.stringify({
-          savedAt: Date.now(),
-          schemeCount: sample.length,
-          rows,
-          asOf,
-          highlights,
-        } satisfies CachePayload & { highlights: string[] }),
-      );
-    } catch {
-      // ignore
-    }
-  }
-
-  return {
-    rows,
-    schemeCount: sample.length,
-    asOf,
-    fromCache: false,
-    highlights,
-  };
-}
 
 function buildHighlights(rows: EnrichedFundRow[]): string[] {
   if (!rows.length) return [];
@@ -435,55 +441,175 @@ function buildHighlights(rows: EnrichedFundRow[]): string[] {
   return lines;
 }
 
-export async function loadEquityCategoryFundTable(
-  pageSlug: string,
-  query: MfnavQuery,
-): Promise<{ rows: EnrichedFundRow[]; schemeCount: number; asOf: string | null; fromCache: boolean }> {
-  if (typeof sessionStorage !== 'undefined') {
-    try {
-      const raw = sessionStorage.getItem(cacheKey(pageSlug));
-      if (raw) {
-        const parsed = JSON.parse(raw) as CachePayload;
-        if (Date.now() - parsed.savedAt < CACHE_TTL_MS) {
-          return {
-            rows: parsed.rows,
-            schemeCount: parsed.schemeCount,
-            asOf: parsed.asOf,
-            fromCache: true,
-          };
-        }
-      }
-    } catch {
-      // ignore cache parse errors
-    }
+async function fetchTopEquityPerformersFresh(limit: number): Promise<FundTableResult> {
+  const perCategory = await Promise.all(
+    TOP_EQUITY_CATEGORY_SLUGS.map(async (slug) => {
+      const schemes = await listSchemesForQuery(
+        {
+          categorySlugs: [slug],
+          nameExcludesAny: ['us ', 'usa', 'overseas', 'international', 'nasdaq', 's&p', 'japan'],
+        },
+        { maxPages: 1, pageSize: 60 },
+      );
+      return schemes.slice(0, 6);
+    }),
+  );
+
+  const byCode = new Map<number, MfnavScheme>();
+  for (const scheme of perCategory.flat()) {
+    byCode.set(scheme.scheme_code, scheme);
   }
 
-  // Cap pages to avoid rate-limit / Failed-to-fetch under heavy category lists.
-  const schemes = await listSchemesForQuery(query, { maxPages: 2, pageSize: 250 });
+  const sample = [...byCode.values()];
+  const ranked = await enrichSchemesWithMetrics(sample, Math.min(sample.length, 16));
+  const rows = ranked.filter((row) => row.cagr5y != null).slice(0, limit);
+  const asOf = rows.find((row) => row.navDate)?.navDate ?? null;
+  const highlights = buildHighlights(rows);
+
+  return {
+    rows,
+    schemeCount: sample.length,
+    asOf,
+    fromCache: false,
+    highlights,
+  };
+}
+
+async function fetchEquityCategoryFresh(
+  query: MfnavQuery,
+): Promise<Omit<FundTableResult, 'fromCache' | 'highlights'>> {
+  const schemes = await listSchemesForQuery(query, { maxPages: 1, pageSize: 100 });
   if (!schemes.length) {
     throw new Error(
       'No live schemes could be loaded right now. Please refresh in a moment.',
     );
   }
 
-  const rows = await enrichSchemesWithMetrics(schemes, 12);
+  const rows = await enrichSchemesWithMetrics(schemes, 10);
   const asOf = rows.find((row) => row.navDate)?.navDate ?? null;
+  return { rows, schemeCount: schemes.length, asOf };
+}
 
-  if (typeof sessionStorage !== 'undefined') {
-    const payload: CachePayload = {
-      savedAt: Date.now(),
-      schemeCount: schemes.length,
-      rows,
-      asOf,
-    };
-    try {
-      sessionStorage.setItem(cacheKey(pageSlug), JSON.stringify(payload));
-    } catch {
-      // quota errors are fine
-    }
+type LoadOptions = {
+  /** Skip cache and force a live network pull. */
+  force?: boolean;
+  /** Called when a fresh network result replaces a painted cache. */
+  onUpdate?: (result: FundTableResult) => void;
+};
+
+/**
+ * Instant paint from memory/localStorage (live data from a prior fetch), then
+ * revalidate in the background. Never uses a hand-authored static JSON dump.
+ */
+export async function loadTopEquityPerformers(
+  limit = 5,
+  options: LoadOptions = {},
+): Promise<FundTableResult> {
+  const cacheId = `top-equity-${limit}`;
+  const key = cacheKey(cacheId);
+  const cached = peekFundTableCache(cacheId);
+
+  if (cached && !options.force) {
+    // Paint instantly from live cache; refresh in background.
+    void revalidateTop(limit, key, options.onUpdate);
+    return cached;
   }
 
-  return { rows, schemeCount: schemes.length, asOf, fromCache: false };
+  return revalidateTop(limit, key, options.onUpdate);
+}
+
+async function revalidateTop(
+  limit: number,
+  key: string,
+  onUpdate?: (result: FundTableResult) => void,
+): Promise<FundTableResult> {
+  const existing = inflight.get(key);
+  if (existing) return existing;
+
+  const promise = (async () => {
+    const fresh = await fetchTopEquityPerformersFresh(limit);
+    writePersisted(key, {
+      savedAt: Date.now(),
+      schemeCount: fresh.schemeCount,
+      rows: fresh.rows,
+      asOf: fresh.asOf,
+      highlights: fresh.highlights,
+    });
+    const result: FundTableResult = { ...fresh, fromCache: false };
+    onUpdate?.(result);
+    return result;
+  })().finally(() => {
+    inflight.delete(key);
+  });
+
+  inflight.set(key, promise);
+  return promise;
+}
+
+export async function loadEquityCategoryFundTable(
+  pageSlug: string,
+  query: MfnavQuery,
+  options: LoadOptions = {},
+): Promise<FundTableResult> {
+  const key = cacheKey(pageSlug);
+  const cached = peekFundTableCache(pageSlug);
+
+  if (cached && !options.force) {
+    void revalidateCategory(pageSlug, query, key, options.onUpdate);
+    return cached;
+  }
+
+  return revalidateCategory(pageSlug, query, key, options.onUpdate);
+}
+
+async function revalidateCategory(
+  pageSlug: string,
+  query: MfnavQuery,
+  key: string,
+  onUpdate?: (result: FundTableResult) => void,
+): Promise<FundTableResult> {
+  const existing = inflight.get(key);
+  if (existing) return existing;
+
+  const promise = (async () => {
+    const fresh = await fetchEquityCategoryFresh(query);
+    writePersisted(key, {
+      savedAt: Date.now(),
+      schemeCount: fresh.schemeCount,
+      rows: fresh.rows,
+      asOf: fresh.asOf,
+    });
+    const result: FundTableResult = { ...fresh, fromCache: false };
+    onUpdate?.(result);
+    return result;
+  })().finally(() => {
+    inflight.delete(key);
+  });
+
+  inflight.set(key, promise);
+  return promise;
+}
+
+/** Warm popular tables in the background after the hub mounts. */
+export function prefetchMutualFundTables(
+  categories: Array<{ slug: string; query: MfnavQuery }>,
+): void {
+  if (typeof window === 'undefined') return;
+
+  const run = () => {
+    void loadTopEquityPerformers(5).catch(() => undefined);
+    for (const item of categories.slice(0, 4)) {
+      if (peekFundTableCache(item.slug)) continue;
+      void loadEquityCategoryFundTable(item.slug, item.query).catch(() => undefined);
+    }
+  };
+
+  const scheduleIdle = window.requestIdleCallback?.bind(window);
+  if (typeof scheduleIdle === 'function') {
+    scheduleIdle(run, { timeout: 2500 });
+  } else {
+    setTimeout(run, 600);
+  }
 }
 
 export function formatNav(value: number | null): string {
