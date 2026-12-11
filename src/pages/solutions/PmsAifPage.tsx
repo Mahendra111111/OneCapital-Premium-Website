@@ -14,7 +14,7 @@ import {
 import { BodyText, Button, Container, DisplayHeading } from '@/src/components/ui';
 import { ScrollFade } from '@/src/components/motion/ScrollFade';
 import { SolutionsBreadcrumb } from '@/src/components/sections/solutions/shared/SolutionsBreadcrumb';
-import { COMPANY } from '@/src/data/company';
+import { PmsAifHeroSchemesCard } from '@/src/components/sections/solutions/PmsAifHeroSchemesCard';
 import {
   getProductById,
 } from '@/src/data/products';
@@ -200,10 +200,10 @@ export default function PmsAifPage() {
               </Link>
             </div>
 
-            {/* Hero Main Grid: Text Left + Luminous White Spotlight Card Right */}
-            <div className="mt-12 sm:mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16 items-center">
+            {/* Hero Main Grid: Text Left + Schemes Card Right */}
+            <div className="mt-12 sm:mt-16 grid gap-12 lg:grid-cols-12 lg:gap-10 lg:items-start">
               {/* Left Column: Core Positioning */}
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-5 lg:pt-4">
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-white/80">
                   <Sparkles className="h-3.5 w-3.5 text-white" />
                   <span>Private Investing</span>
@@ -227,68 +227,9 @@ export default function PmsAifPage() {
                 </div>
               </div>
 
-              {/* Right Column: Luminous Spotlight Card */}
-              <div className="lg:col-span-5">
-                <div className="relative rounded-3xl border border-white/10 bg-[#1D1D1D] p-7 sm:p-9 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:scale-[1.01]">
-                  {/* Top badge */}
-                  <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                    <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#757575]">
-                      SEBI Regulatory Mandates
-                    </span>
-                    <span className="rounded-full bg-[#262626] px-3 py-1 font-mono text-[11px] font-semibold text-white/90 border border-white/10">
-                      APRN: {COMPANY.apmiRegistrationNo}
-                    </span>
-                  </div>
-
-                  {/* 3 Metric Rows */}
-                  <div className="mt-6 space-y-5">
-                    <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#262626] p-4 border border-white/10">
-                      <div>
-                        <div className="font-mono text-2xl sm:text-3xl font-extrabold text-white">
-                          ₹50 Lakhs
-                        </div>
-                        <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#757575] mt-0.5">
-                          PMS Investment
-                        </div>
-                      </div>
-                      <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/90 border border-white/10">
-                        Minimum
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#262626] p-4 border border-white/10">
-                      <div>
-                        <div className="font-mono text-2xl sm:text-3xl font-extrabold text-white">
-                          ₹1 Crore
-                        </div>
-                        <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#757575] mt-0.5">
-                          AIF Investment
-                        </div>
-                      </div>
-                      <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/90 border border-white/10">
-                        Minimum
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#262626] p-4 border border-white/10">
-                      <div>
-                        <div className="font-mono text-2xl sm:text-3xl font-extrabold text-white">
-                          100% Direct
-                        </div>
-                        <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#757575] mt-0.5">
-                          PMS Ownership
-                        </div>
-                      </div>
-                      <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/90 border border-white/10">
-                        Direct Hold
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="mt-6 text-xs text-[#757575] leading-relaxed font-sans">
-                    Standard minimums have exceptions. Direct ownership applies to PMS, not pooled AIF assets.
-                  </p>
-                </div>
+              {/* Right Column: PMS / AIF schemes table */}
+              <div className="lg:col-span-7">
+                <PmsAifHeroSchemesCard />
               </div>
             </div>
           </ScrollFade>
