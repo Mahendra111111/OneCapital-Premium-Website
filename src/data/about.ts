@@ -5,8 +5,9 @@ export const ABOUT_PAGE = {
   documentTitle: `About Us | ${COMPANY.brandName}`,
 
   seo: {
-    title: `Wealth Management Firm in ${COMPANY.hqCity} | About ${COMPANY.brandName}`,
-    description: `${COMPANY.legalName} is a ${COMPANY.hqCity}-based wealth management and investment advisory firm founded in ${COMPANY.foundedYear} — mutual funds, portfolio management, wealth planning, and tax-aware strategy across Maharashtra.`,
+    title: 'About OneCapital | Financial Services Company in Pune',
+    description:
+      'Get to know OneCapital, a financial services company in Pune offering capital strategy, portfolio management and wealth management solutions to support informed financial decisions.',
     keywords: [
       'wealth management firm Pune',
       'investment advisory Maharashtra',

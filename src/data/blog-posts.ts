@@ -6,10 +6,19 @@ export type BlogCategory =
   | 'Alternatives'
   | 'Behavioral Finance';
 
+export type BlogFaq = {
+  question: string;
+  answer: string;
+};
+
 export type BlogBlock =
-  | { kind: 'p'; text: string }
+  | { kind: 'p'; text: string; link?: BlogLink }
   | { kind: 'h2'; text: string }
+  | { kind: 'h3'; text: string }
   | { kind: 'ul'; items: string[] }
+  | { kind: 'ol'; items: string[] }
+  | { kind: 'table'; headers: string[]; rows: string[][] }
+  | { kind: 'formula'; text: string }
   | { kind: 'note'; text: string };
 
 export type BlogLink = {
@@ -31,15 +40,466 @@ export type BlogPost = {
   readTime: string;
   published: string;
   image: string;
+  /** Render the cover image at the top of the article body. */
+  showImageInArticle?: boolean;
   href: string;
   related: string[];
   further: BlogLink[];
   blocks: BlogBlock[];
+  faqs?: BlogFaq[];
 };
 
 export const BLOG_DISCLAIMER = `This note is general education from ${COMPANY.legalName}. It is not investment advice, a research report, or an offer to buy any scheme, PMS, or AIF. Mutual funds, portfolio products, bonds, and deposits can fall in value, and an issuer can fail to pay. The figures in any illustration are arithmetic at a stated rate. They are not a forecast and not the past return of a scheme we recommend. Tax rules, including the rates referred to for FY 2026–27, can change, and surcharge and cess can apply on top. Confirm the current position with a chartered accountant before you act. ${COMPANY.brandName} is an AMFI-registered mutual fund distributor (ARN-${COMPANY.amfiArn}, valid to ${COMPANY.amfiValidity}) and an APMI member (${COMPANY.apmiRegistrationNo}, valid to ${COMPANY.apmiValidity}). On regular mutual fund plans, the distributor is paid by the fund house out of the scheme’s expenses. Direct plans have a lower expense ratio and can be bought from the fund house. We do not earn that commission on direct plans.`;
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'what-is-amc-in-mutual-fund',
+    slug: 'what-is-amc-in-mutual-fund',
+    category: 'Wealth Planning',
+    title: 'What Is AMC in Mutual Fund? Meaning, Role, Functions & Benefits',
+    crumb: 'What is AMC',
+    seoTitle: 'What Is AMC in Mutual Fund? Meaning, Role & Benefits',
+    seoDescription:
+      'Understand what is AMC in mutual fund, its role, functions and benefits. Learn how AMCs manage mutual fund investments and help investors.',
+    keywords: [
+      'what is amc in mutual fund',
+      'what is the role of amc in mutual fund',
+      'mutual fund advisor in pune',
+    ],
+    excerpt:
+      'AMC stands for Asset Management Company — the SEBI-regulated institution that pools investor capital and manages mutual fund schemes professionally.',
+    readTime: '7 min',
+    published: '2026-12-22',
+    image: '/images/blog/what-is-amc-in-mutual-fund.jpg',
+    showImageInArticle: true,
+    href: '/blog/what-is-amc-in-mutual-fund',
+    related: ['is-mutual-fund-better-than-fd', 'invest-10000-in-mutual-funds'],
+    further: [
+      { href: '/solutions/mutual-funds', label: 'Explore mutual fund services' },
+      { href: '/solutions/portfolio-management', label: 'Portfolio management services' },
+      { href: '/solutions/wealth-management', label: 'Wealth management solutions' },
+    ],
+    blocks: [
+      { kind: 'h2', text: 'What Is AMC in Mutual Fund?' },
+      {
+        kind: 'p',
+        text: 'When investing in mutual funds, you may frequently come across the term AMC. But have you ever wondered what it means and why it plays such an important role in managing your investments?',
+      },
+      {
+        kind: 'p',
+        text: 'If you are new to mutual fund investing, understanding what is AMC in mutual fund is an important step towards making informed financial decisions.',
+      },
+      {
+        kind: 'p',
+        text: 'AMC stands for Asset Management Company. It is a financial institution that manages mutual fund schemes by collecting money from multiple investors and investing it in different financial instruments, such as equity shares, bonds, government securities and money market instruments.',
+      },
+      {
+        kind: 'p',
+        text: "An AMC makes investment decisions based on the scheme's investment objective and strategy. It is responsible for managing the fund professionally while working within the regulatory framework established by the Securities and Exchange Board of India (SEBI).",
+      },
+      {
+        kind: 'p',
+        text: 'In simple terms, an AMC manages your mutual fund investments on your behalf, allowing you to participate in financial markets without having to select and monitor every investment yourself.',
+      },
+      { kind: 'h2', text: 'What Is an AMC in Mutual Fund? Meaning and Definition' },
+      {
+        kind: 'p',
+        text: 'An Asset Management Company (AMC) is an organisation responsible for managing the investments of mutual fund schemes.',
+      },
+      {
+        kind: 'p',
+        text: "When investors invest money in a mutual fund, their contributions are pooled together. The AMC manages this pooled money and invests it according to the scheme's objectives, risk profile and investment strategy.",
+      },
+      {
+        kind: 'p',
+        text: 'For example, if you invest in an equity mutual fund, the AMC appoints professional fund managers who research companies, analyse market conditions and select stocks for the portfolio.',
+      },
+      {
+        kind: 'p',
+        text: "Similarly, a debt mutual fund AMC focuses on instruments such as government securities, corporate bonds and money market instruments, depending on the scheme's investment mandate.",
+      },
+      {
+        kind: 'p',
+        text: "The primary objective of an AMC is to manage investors' money professionally and work towards the investment objectives of each mutual fund scheme. However, returns are market-linked and are not guaranteed.",
+      },
+      { kind: 'h2', text: 'What Is the Role of AMC in Mutual Fund?' },
+      {
+        kind: 'p',
+        text: 'Understanding what is the role of AMC in mutual fund helps investors know who manages their money and how investment decisions are made.',
+      },
+      {
+        kind: 'p',
+        text: 'An AMC performs several important functions to ensure that mutual fund schemes operate according to their investment objectives and regulatory requirements.',
+      },
+      {
+        kind: 'p',
+        text: 'Here are the major roles and responsibilities of an AMC:',
+      },
+      { kind: 'h3', text: '1. Managing Investment Portfolios' },
+      {
+        kind: 'p',
+        text: 'One of the primary responsibilities of an AMC is managing the investment portfolio of mutual fund schemes.',
+      },
+      {
+        kind: 'p',
+        text: 'The AMC appoints professional fund managers who decide where the collected money should be invested. They analyse market trends, company performance, economic conditions and other factors before making investment decisions.',
+      },
+      { kind: 'h3', text: '2. Conducting Market Research and Analysis' },
+      {
+        kind: 'p',
+        text: 'AMCs have dedicated research teams that continuously study financial markets, industries and economic developments.',
+      },
+      {
+        kind: 'p',
+        text: 'Their research helps fund managers identify suitable investment opportunities and assess potential risks before investing in securities.',
+      },
+      { kind: 'h3', text: '3. Launching New Mutual Fund Schemes' },
+      {
+        kind: 'p',
+        text: 'Another important responsibility of an AMC is introducing new mutual fund schemes based on different investment objectives.',
+      },
+      { kind: 'p', text: 'For example, an AMC may launch:' },
+      {
+        kind: 'ul',
+        items: [
+          'Equity mutual funds for investors seeking long-term capital appreciation.',
+          'Debt mutual funds for exposure to fixed-income securities.',
+          'Hybrid mutual funds that invest in both equity and debt.',
+          'Index funds that aim to track a particular market index.',
+          'ELSS funds that offer tax benefits under applicable provisions.',
+        ],
+      },
+      {
+        kind: 'p',
+        text: 'Each scheme has its own investment objective, asset allocation and risk profile.',
+      },
+      { kind: 'h3', text: '4. Managing Risk and Diversification' },
+      {
+        kind: 'p',
+        text: "AMCs manage investment-related risks by following the scheme's investment strategy and diversification requirements.",
+      },
+      {
+        kind: 'p',
+        text: 'For example, an equity mutual fund may invest across different companies and sectors rather than concentrating its entire portfolio in a single stock.',
+      },
+      {
+        kind: 'p',
+        text: 'However, diversification does not eliminate market risk or guarantee positive returns.',
+      },
+      { kind: 'h3', text: '5. Calculating and Publishing NAV' },
+      {
+        kind: 'p',
+        text: 'Net Asset Value (NAV) represents the per-unit value of a mutual fund scheme.',
+      },
+      {
+        kind: 'p',
+        text: "AMCs are responsible for ensuring that the scheme's NAV is calculated and disclosed as required by applicable regulations.",
+      },
+      { kind: 'p', text: 'NAV is calculated using the following formula:' },
+      {
+        kind: 'formula',
+        text: 'NAV = (Total Assets − Total Liabilities) ÷ Total Outstanding Units',
+      },
+      { kind: 'p', text: 'For example, suppose a mutual fund scheme has:' },
+      {
+        kind: 'ul',
+        items: [
+          'Total assets: ₹100 crore',
+          'Total liabilities: ₹5 crore',
+          'Outstanding units: 9.5 crore',
+        ],
+      },
+      { kind: 'p', text: 'The NAV would be:' },
+      {
+        kind: 'formula',
+        text: 'NAV = (100 − 5) ÷ 9.5 = ₹10',
+      },
+      {
+        kind: 'p',
+        text: 'Therefore, the NAV of the mutual fund scheme would be ₹10 per unit.',
+      },
+      { kind: 'h3', text: '6. Ensuring Regulatory Compliance' },
+      {
+        kind: 'p',
+        text: 'AMCs must operate within the regulatory framework established by SEBI.',
+      },
+      {
+        kind: 'p',
+        text: 'They are responsible for following applicable investment restrictions, disclosure requirements, governance standards and reporting obligations.',
+      },
+      {
+        kind: 'p',
+        text: 'This regulatory framework helps promote transparency and protect mutual fund investors.',
+      },
+      { kind: 'h3', text: '7. Providing Investor Services' },
+      {
+        kind: 'p',
+        text: 'AMCs also facilitate several investor-related services, including:',
+      },
+      {
+        kind: 'ul',
+        items: [
+          'Providing account statements and investment updates.',
+          'Facilitating purchases and redemptions.',
+          'Processing Systematic Investment Plans (SIPs).',
+          'Sharing scheme-related information.',
+          'Addressing investor queries and grievances.',
+        ],
+      },
+      {
+        kind: 'p',
+        text: 'These services help investors monitor and manage their mutual fund investments.',
+      },
+      { kind: 'h2', text: 'How Does an AMC Work in Mutual Funds?' },
+      {
+        kind: 'p',
+        text: "Now that you understand the meaning and responsibilities of an AMC, let's look at how it works in practice. An AMC follows a structured process to manage investors' money.",
+      },
+      {
+        kind: 'ol',
+        items: [
+          'Investors contribute money: Multiple investors invest in a mutual fund scheme through lump-sum investments or SIPs.',
+          'Money is pooled together: The contributions are pooled into the mutual fund scheme.',
+          "Fund managers make investment decisions: The AMC's fund managers invest the pooled money according to the scheme's objectives.",
+          "Portfolio monitoring and management: The AMC monitors market movements and manages the portfolio within the scheme's investment mandate.",
+          "NAV and performance reporting: The scheme's NAV and other relevant disclosures are published for investors.",
+          "Investors receive the benefits or bear losses: Investors participate in the scheme's performance in proportion to their units, after applicable expenses.",
+        ],
+      },
+      {
+        kind: 'p',
+        text: 'In India, mutual funds operate through a trust structure. The sponsor establishes the mutual fund, trustees oversee the AMC, the AMC manages investments, and a custodian safeguards scheme securities.',
+      },
+      { kind: 'h2', text: 'How Does an AMC Earn Money?' },
+      {
+        kind: 'p',
+        text: 'An AMC earns revenue primarily through the fees charged for managing mutual fund schemes.',
+      },
+      {
+        kind: 'p',
+        text: "These fees are included in the scheme's Total Expense Ratio (TER), commonly known as the expense ratio.",
+      },
+      {
+        kind: 'p',
+        text: 'The expense ratio covers various expenses associated with operating and managing a mutual fund scheme, such as:',
+      },
+      {
+        kind: 'ul',
+        items: [
+          'Investment management fees.',
+          'Administrative expenses.',
+          'Marketing and distribution expenses, where applicable.',
+          'Registrar and custodian-related expenses.',
+          'Audit and other permitted operating costs.',
+        ],
+      },
+      {
+        kind: 'p',
+        text: "The expense ratio is calculated as a percentage of the scheme's average net assets and is reflected in its NAV.",
+      },
+      {
+        kind: 'p',
+        text: 'Example: Suppose you invest ₹1,00,000 in a mutual fund scheme with an annual expense ratio of 1%.',
+      },
+      {
+        kind: 'table',
+        headers: ['Particulars', 'Amount'],
+        rows: [
+          ['Investment amount', '₹1,00,000'],
+          ['Annual expense ratio', '1%'],
+          ['Approximate annual expense', '₹1,000'],
+        ],
+      },
+      {
+        kind: 'note',
+        text: "This is a simplified illustration assuming the investment value remains constant throughout the year. Actual expenses depend on the scheme's daily net assets and applicable expense ratio.",
+      },
+      {
+        kind: 'p',
+        text: 'Investors should compare expense ratios when evaluating mutual fund schemes because costs can affect long-term investment outcomes.',
+      },
+      { kind: 'h2', text: 'Difference Between AMC and Mutual Fund' },
+      {
+        kind: 'p',
+        text: 'Many beginners use AMC and mutual fund interchangeably. However, both terms have different meanings.',
+      },
+      {
+        kind: 'p',
+        text: 'A mutual fund is an investment vehicle that pools money from investors, whereas an AMC is the company responsible for managing the mutual fund schemes.',
+      },
+      {
+        kind: 'table',
+        headers: ['Basis', 'AMC', 'Mutual Fund'],
+        rows: [
+          ['Meaning', 'Asset Management Company', 'Investment vehicle'],
+          ['Purpose', 'Manages investments', "Pools investors' money"],
+          ['Responsibility', 'Investment and scheme management', 'Holds investments for unit holders'],
+          ['Professionals', 'Fund managers, analysts and other teams', 'Managed through the appointed AMC'],
+          ['Revenue / Costs', 'Earns management-related fees', 'Bears permitted scheme expenses'],
+          ['Example', 'Asset management company', 'Equity, debt or hybrid fund'],
+        ],
+      },
+      { kind: 'h2', text: 'AMC vs AMFI vs SEBI: What Is the Difference?' },
+      {
+        kind: 'p',
+        text: 'These three terms are commonly used in the mutual fund industry, but they have different responsibilities.',
+      },
+      {
+        kind: 'table',
+        headers: ['Term', 'Full Form', 'Main Role'],
+        rows: [
+          ['AMC', 'Asset Management Company', 'Manages mutual fund schemes'],
+          ['AMFI', 'Association of Mutual Funds in India', 'Industry association that promotes industry standards and investor awareness'],
+          ['SEBI', 'Securities and Exchange Board of India', 'Regulates the securities and mutual fund industry'],
+        ],
+      },
+      {
+        kind: 'p',
+        text: 'In simple terms, an AMC manages mutual fund investments, AMFI represents the mutual fund industry, and SEBI regulates the industry.',
+      },
+      { kind: 'h2', text: 'What Should Investors Consider Before Choosing an AMC?' },
+      {
+        kind: 'p',
+        text: 'Choosing a suitable AMC is an important part of mutual fund research. However, investors should not select an AMC solely because it has a popular brand name or a large number of schemes.',
+      },
+      { kind: 'p', text: 'Consider these factors before making an investment decision:' },
+      { kind: 'h3', text: '1. Fund House Track Record' },
+      {
+        kind: 'p',
+        text: "Review the AMC's history, investment processes and consistency across different market conditions.",
+      },
+      { kind: 'h3', text: '2. Fund Manager Experience' },
+      {
+        kind: 'p',
+        text: 'Understand the experience and investment approach of the fund manager responsible for the scheme.',
+      },
+      { kind: 'h3', text: '3. Expense Ratio' },
+      {
+        kind: 'p',
+        text: 'Compare the expense ratios of similar mutual fund schemes to understand their cost structure.',
+      },
+      { kind: 'h3', text: '4. Investment Philosophy' },
+      {
+        kind: 'p',
+        text: "Check whether the AMC's investment approach aligns with your financial goals and risk tolerance.",
+      },
+      { kind: 'h3', text: '5. Scheme Performance' },
+      {
+        kind: 'p',
+        text: "Evaluate the scheme's performance over different time periods and compare it with its benchmark and relevant category peers. Past performance does not guarantee future returns.",
+      },
+      { kind: 'h3', text: '6. Risk Management Practices' },
+      {
+        kind: 'p',
+        text: 'Understand how the AMC manages portfolio concentration, market volatility and other investment-related risks.',
+      },
+      {
+        kind: 'note',
+        text: 'Remember, a well-known AMC does not automatically mean that every scheme offered by it is suitable for every investor.',
+      },
+      { kind: 'h2', text: 'Why Is It Important to Understand the Role of AMC Before Investing?' },
+      {
+        kind: 'p',
+        text: 'Understanding the responsibilities of an AMC helps investors make more informed decisions. Here are some key benefits of knowing how an AMC operates:',
+      },
+      {
+        kind: 'ul',
+        items: [
+          'Better investment understanding: You know who manages your mutual fund investments.',
+          'Informed fund selection: You can compare different fund houses and their investment approaches.',
+          'Cost awareness: You understand how expense ratios affect your investments.',
+          'Risk awareness: You can evaluate the investment strategy and risks associated with a scheme.',
+          'Greater transparency: You become familiar with NAV, scheme disclosures and investor services.',
+        ],
+      },
+      {
+        kind: 'p',
+        text: 'However, professional fund management does not remove market risk. Mutual fund investments are subject to market risks, and investors should read scheme-related documents carefully.',
+      },
+      { kind: 'h2', text: 'How Can a Mutual Fund Advisor in Pune Help You Choose the Right AMC?' },
+      {
+        kind: 'p',
+        text: 'Selecting a mutual fund scheme involves more than comparing returns or choosing a popular fund house. Investors should consider their financial goals, investment horizon, risk appetite and overall portfolio allocation.',
+      },
+      {
+        kind: 'p',
+        text: 'If you are looking for a mutual fund advisor in Pune, professional guidance can help you understand different mutual fund categories and evaluate schemes offered by various AMCs.',
+        link: {
+          href: '/solutions/mutual-funds',
+          label: 'mutual fund advisor in Pune',
+        },
+      },
+      { kind: 'p', text: 'A mutual fund professional can help you with:' },
+      {
+        kind: 'ul',
+        items: [
+          'Understanding different mutual fund categories and their investment objectives.',
+          'Identifying suitable schemes based on your financial goals.',
+          'Comparing fund performance, expense ratios and risk levels.',
+          'Planning SIPs and lump-sum investments.',
+          'Reviewing and monitoring your investment portfolio.',
+        ],
+      },
+      {
+        kind: 'p',
+        text: 'At OneCapital, investors can explore mutual fund services, portfolio management, capital strategy and wealth management solutions to make more informed financial decisions.',
+      },
+      {
+        kind: 'p',
+        text: 'Whether you are a first-time investor or an experienced investor, understanding how AMCs work can help you approach mutual fund investing with greater clarity.',
+      },
+      { kind: 'h2', text: 'Conclusion' },
+      {
+        kind: 'p',
+        text: 'Understanding what is AMC in mutual fund is essential for anyone planning to invest in mutual funds. An Asset Management Company plays an important role in managing pooled investments, making investment decisions, monitoring portfolios and maintaining regulatory compliance.',
+      },
+      {
+        kind: 'p',
+        text: "Before selecting a mutual fund scheme, investors should evaluate its investment objective, risk profile, expense ratio and historical performance rather than relying only on the AMC's reputation.",
+      },
+      {
+        kind: 'p',
+        text: 'If you are exploring mutual fund investment opportunities, OneCapital can help you understand mutual fund services and broader investment management solutions. Making informed investment decisions starts with understanding how your money is managed.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the full form of AMC in mutual funds?',
+        answer:
+          'AMC stands for Asset Management Company. It is a financial institution responsible for managing mutual fund schemes and investing pooled money according to their investment objectives.',
+      },
+      {
+        question: 'What is the role of AMC in mutual fund investments?',
+        answer:
+          'The role of an AMC includes managing investment portfolios, appointing fund managers, conducting market research, launching mutual fund schemes, calculating NAV, managing operational activities and ensuring regulatory compliance.',
+      },
+      {
+        question: 'Is AMC responsible for generating returns?',
+        answer:
+          "An AMC manages investments through professional fund managers and follows the scheme's investment strategy. However, it cannot guarantee returns because mutual fund investments are subject to market risks.",
+      },
+      {
+        question: 'Who regulates AMCs in India?',
+        answer:
+          'The Securities and Exchange Board of India (SEBI) regulates mutual funds and their associated entities in India. AMCs must comply with the applicable SEBI regulations and guidelines.',
+      },
+      {
+        question: 'Does every mutual fund have an AMC?',
+        answer:
+          'Yes. Mutual fund schemes operate under an AMC appointed to manage the schemes and their investments within the applicable regulatory framework.',
+      },
+      {
+        question: 'Are AMC and mutual fund the same?',
+        answer:
+          'No. A mutual fund is an investment vehicle that pools money from investors, while an AMC is the company responsible for managing its investment schemes.',
+      },
+      {
+        question: 'How do I choose the right AMC for mutual fund investments?',
+        answer:
+          "Consider the AMC's investment philosophy, fund manager experience, scheme performance, expense ratios, risk management practices and suitability of individual schemes for your financial goals.",
+      },
+    ],
+  },
   {
     id: 'what-are-aif-and-pms',
     slug: 'what-are-aif-and-pms',

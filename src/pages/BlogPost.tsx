@@ -3,7 +3,7 @@ import { BlogArticle } from '@/src/components/sections/insights/BlogArticle';
 import { COMPANY } from '@/src/data/company';
 import { getBlogPostBySlug } from '@/src/data/blog-posts';
 import { usePageSeo } from '@/src/hooks/usePageSeo';
-import { buildArticleJsonLd } from '@/src/lib/seo';
+import { buildArticleJsonLd, buildFaqJsonLd } from '@/src/lib/seo';
 import NotFound from './NotFound';
 
 export default function BlogPost() {
@@ -18,13 +18,26 @@ export default function BlogPost() {
     image: post?.image,
     type: 'article',
     jsonLd: post
-      ? buildArticleJsonLd({
-          headline: post.title,
-          description: post.seoDescription,
-          path: post.href,
-          datePublished: post.published,
-          image: post.image,
-        })
+      ? post.faqs?.length
+        ? [
+            buildArticleJsonLd({
+              headline: post.title,
+              description: post.seoDescription,
+              path: post.href,
+              datePublished: post.published,
+              image: post.image,
+              keywords: post.keywords,
+            }),
+            buildFaqJsonLd(post.faqs),
+          ]
+        : buildArticleJsonLd({
+            headline: post.title,
+            description: post.seoDescription,
+            path: post.href,
+            datePublished: post.published,
+            image: post.image,
+            keywords: post.keywords,
+          })
       : undefined,
   });
 

@@ -78,6 +78,7 @@ const staticRoutes = [
 ];
 
 const blogSlugs = [
+  'what-is-amc-in-mutual-fund',
   'what-are-aif-and-pms',
   'is-pms-better-than-mutual-funds',
   'is-mutual-fund-better-than-fd',

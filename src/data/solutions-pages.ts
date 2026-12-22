@@ -148,15 +148,16 @@ function buildDedicated(pillarId: string, config: DedicatedPageInput): SolutionD
 export const SOLUTION_DEDICATED_PAGES: Record<string, SolutionDedicatedConfig> = {
   'capital-strategy': buildDedicated('capital-strategy', {
     seo: {
-      title: `Capital Strategy & Investment Planning | ${COMPANY.brandName}`,
+      title: 'Capital Strategy Services in Pune - Best Capital Strategist in Pune',
       description:
-        'Build a personalised investment strategy with One Capital. Explore goal-based financial planning, asset allocation and investment advisory guidance.',
+        'Explore capital strategy services in Pune with OneCapital. Discover structured financial planning and capital allocation strategies aligned with your business and financial goals.',
       keywords: [
-        'capital strategy investment',
-        'investment advisory Pune',
-        'asset allocation India',
-        'wealth management advisory',
-        'One Capital Investment',
+        'Structured capital strategies',
+        'capital strategist',
+        'capital strategist in pune',
+        'capital strategist in India',
+        'capital advisor in pune',
+        'capital advisor in India',
       ],
       serviceType: 'Investment advisory and capital allocation strategy',
     },
@@ -244,15 +245,16 @@ export const SOLUTION_DEDICATED_PAGES: Record<string, SolutionDedicatedConfig> =
 
   'portfolio-management': buildDedicated('portfolio-management', {
     seo: {
-      title: `Portfolio Management Advisory Services | ${COMPANY.brandName}`,
+      title: 'Portfolio Management Services in Pune - Best Portfolio Management Advisor in Pune',
       description:
-        'Explore personalised portfolio advisory services at One Capital. Get guidance on investment allocation, risk suitability and portfolio reviews.',
+        'Looking for portfolio management in Pune? OneCapital offers investment portfolio management solutions designed around your financial goals, investment preferences and risk appetite.',
       keywords: [
-        'portfolio management services Pune',
-        'mutual funds India',
-        'AIF mutual funds India',
-        'portfolio rebalancing',
-        'One Capital Investment',
+        'portfolio management',
+        'portfolio management services',
+        'portfolio management in india',
+        'portfolio management services bangalore',
+        'best portfolio management services',
+        'portfolio management services companies in india',
       ],
       serviceType: 'Portfolio management and mutual fund investment services',
     },
@@ -339,15 +341,15 @@ export const SOLUTION_DEDICATED_PAGES: Record<string, SolutionDedicatedConfig> =
 
   'wealth-management': buildDedicated('wealth-management', {
     seo: {
-      title: `Wealth Management & Financial Advisory | ${COMPANY.brandName}`,
+      title: 'Top Wealth Management Services in Pune - Expert Wealth Management Advisor in Pune',
       description:
-        'Explore personalised wealth management guidance at One Capital, covering risk assessment, investment suitability, liquidity and family wealth planning.',
+        "Plan your financial future with OneCapital's wealth management services in Pune. Explore personalised financial planning and investment solutions aligned with your goals.",
       keywords: [
-        'risk management wealth planning',
-        'tax strategy investing India',
-        'wealth planning Pune',
-        'liquidity planning',
-        'One Capital Investment',
+        'wealth management services',
+        'wealth management companies',
+        'wealth management companies in India',
+        'wealth management companies in Pune',
+        'wealth management firms in pune',
       ],
       serviceType: 'Risk management and wealth planning services',
     },

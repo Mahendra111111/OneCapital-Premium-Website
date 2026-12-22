@@ -25,12 +25,35 @@ function formatPostDate(iso: string): string {
 function ArticleBlock({ block }: { block: BlogBlock }) {
   switch (block.kind) {
     case 'p':
-      return <p className="mt-5 text-[1.0625rem] leading-[1.75] text-neutral-800">{block.text}</p>;
+      return (
+        <p className="mt-5 text-[1.0625rem] leading-[1.75] text-neutral-800">
+          {block.link ? (
+            <>
+              {block.text.split(block.link.label)[0]}
+              <Link
+                to={block.link.href}
+                className="font-medium text-black underline decoration-[var(--color-gold-warm)] underline-offset-4 transition-colors hover:text-neutral-600"
+              >
+                {block.link.label}
+              </Link>
+              {block.text.split(block.link.label).slice(1).join(block.link.label)}
+            </>
+          ) : (
+            block.text
+          )}
+        </p>
+      );
     case 'h2':
       return (
         <h2 className="mt-12 font-sans text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-black">
           {block.text}
         </h2>
+      );
+    case 'h3':
+      return (
+        <h3 className="mt-8 font-sans text-[1.2rem] font-semibold leading-snug tracking-[-0.02em] text-black">
+          {block.text}
+        </h3>
       );
     case 'ul':
       return (
@@ -39,6 +62,57 @@ function ArticleBlock({ block }: { block: BlogBlock }) {
             <li key={item}>{item}</li>
           ))}
         </ul>
+      );
+    case 'ol':
+      return (
+        <ol className="mt-5 list-decimal space-y-3 pl-5 text-[1.0625rem] leading-[1.7] text-neutral-800 marker:font-medium marker:text-neutral-500">
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+      );
+    case 'table':
+      return (
+        <div className="mt-6 overflow-x-auto rounded-lg border border-black/10">
+          <table className="w-full min-w-[420px] border-collapse text-left text-[0.95rem] leading-relaxed">
+            <thead className="bg-neutral-100">
+              <tr>
+                {block.headers.map((header) => (
+                  <th
+                    key={header}
+                    className="border-b border-black/10 px-4 py-3 font-sans text-sm font-semibold text-black"
+                  >
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-black/10 bg-white">
+              {block.rows.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, cellIdx) => (
+                    <td
+                      key={`${row[0]}-${cellIdx}`}
+                      className={
+                        cellIdx === 0
+                          ? 'px-4 py-3 font-medium text-black'
+                          : 'px-4 py-3 text-neutral-700'
+                      }
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    case 'formula':
+      return (
+        <div className="mt-6 rounded-lg border border-black/10 bg-neutral-50 px-5 py-4 font-mono text-sm leading-relaxed text-black sm:text-[0.95rem]">
+          {block.text}
+        </div>
       );
     case 'note':
       return (
@@ -90,12 +164,42 @@ export function BlogArticle({ post }: BlogArticleProps) {
         <Container className="mx-auto w-full max-w-[1400px] px-6 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
           <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              {post.blocks.map((block) => (
-                <ArticleBlock
-                  key={block.kind === 'h2' ? block.text : block.kind === 'p' || block.kind === 'note' ? block.text : block.items[0]}
-                  block={block}
-                />
+              {post.showImageInArticle ? (
+                <figure className="mb-8 overflow-hidden rounded-xl border border-black/10 bg-neutral-50">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                </figure>
+              ) : null}
+
+              {post.blocks.map((block, index) => (
+                <ArticleBlock key={`${block.kind}-${index}`} block={block} />
               ))}
+
+              {post.faqs && post.faqs.length > 0 ? (
+                <section className="mt-12 border-t border-black/10 pt-10" aria-labelledby="blog-faq-heading">
+                  <h2
+                    id="blog-faq-heading"
+                    className="font-sans text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] text-black"
+                  >
+                    Frequently Asked Questions (FAQs)
+                  </h2>
+                  <div className="mt-6 divide-y divide-black/10 border-t border-b border-black/10">
+                    {post.faqs.map((faq, idx) => (
+                      <div key={faq.question} className="py-5">
+                        <h3 className="font-sans text-[1.08rem] font-semibold leading-snug text-black">
+                          {idx + 1}. {faq.question}
+                        </h3>
+                        <p className="mt-2.5 text-[1rem] leading-[1.7] text-neutral-700">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
 
               {post.further.length > 0 ? (
                 <div className="mt-10 border-t border-black/10 pt-6">

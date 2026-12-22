@@ -33,7 +33,15 @@ export default function Blog() {
         '@type': 'BlogPosting',
         headline: article.title,
         url: absoluteUrl(article.href),
+        image: absoluteUrl(article.image),
       })),
+      keywords: [
+        'One Capital blog',
+        'what is amc in mutual fund',
+        'PMS vs mutual fund',
+        'mutual fund vs FD',
+        'AIF India',
+      ].join(', '),
     },
   });
 

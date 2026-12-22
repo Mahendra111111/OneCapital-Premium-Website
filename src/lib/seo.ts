@@ -55,8 +55,33 @@ export function absoluteUrl(path: string): string {
   return `${base}${normalized}`;
 }
 
+export function buildWebPageJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  image?: string;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    inLanguage: 'en-IN',
+    ...(opts.image ? { primaryImageOfPage: opts.image } : {}),
+    ...(opts.keywords?.length ? { keywords: opts.keywords.join(', ') } : {}),
+    isPartOf: {
+      '@type': 'WebSite',
+      name: COMPANY.brandName,
+      url: COMPANY.websiteUrl,
+    },
+  };
+}
+
 /**
  * Sets document title, description, Open Graph, Twitter, canonical, and optional JSON-LD.
+ * Automatically adds a WebPage schema with keywords when non-article pages supply keywords.
  * Call from page useEffect; cleanup via clearPageSeo on unmount when switching routes.
  * Vite SPA adaptation of ACS seo_guidance (next-seo is Next.js-only).
  */
@@ -95,8 +120,29 @@ export function setPageSeo(input: PageSeoInput): void {
 
   upsertLink('canonical', url);
 
-  if (input.jsonLd) {
-    upsertJsonLd(input.jsonLd);
+  const jsonLdItems: Record<string, unknown>[] = input.jsonLd
+    ? Array.isArray(input.jsonLd)
+      ? [...input.jsonLd]
+      : [input.jsonLd]
+    : [];
+
+  const hasWebPage = jsonLdItems.some((item) => item['@type'] === 'WebPage');
+  if (input.keywords?.length && ogType !== 'article' && !hasWebPage) {
+    jsonLdItems.push(
+      buildWebPageJsonLd({
+        name: input.title,
+        description: input.description,
+        path: input.path,
+        keywords: input.keywords,
+        image,
+      }),
+    );
+  }
+
+  if (jsonLdItems.length === 1) {
+    upsertJsonLd(jsonLdItems[0]);
+  } else if (jsonLdItems.length > 1) {
+    upsertJsonLd(jsonLdItems);
   }
 }
 
@@ -147,6 +193,7 @@ export function buildArticleJsonLd(opts: {
   path: string;
   datePublished: string;
   image?: string;
+  keywords?: string[];
 }): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -157,6 +204,7 @@ export function buildArticleJsonLd(opts: {
     dateModified: opts.datePublished,
     mainEntityOfPage: absoluteUrl(opts.path),
     ...(opts.image ? { image: absoluteUrl(opts.image) } : {}),
+    ...(opts.keywords?.length ? { keywords: opts.keywords.join(', ') } : {}),
     author: {
       '@type': 'Organization',
       name: COMPANY.brandName,
