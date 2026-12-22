@@ -341,21 +341,21 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
   {
     id: 'nifty-50-hedging',
     path: '/solutions/nifty-50-hedging',
-    navLabel: 'NIFTY 50 Hedging',
-    title: 'NIFTY 50 Hedging Strategy',
-    headline: 'NIFTY 50 Hedge Strategy',
-    seoTitle: `NIFTY 50 Hedging Strategy | ${brand}`,
+    navLabel: 'NIFTY Directional Strategy',
+    title: 'NIFTY Directional Strategy',
+    headline: 'NIFTY Directional Strategy',
+    seoTitle: `NIFTY Directional Strategy | ${brand}`,
     seoDescription:
-      'Understand NIFTY 50 hedging with One Capital. Explore index exposure, derivatives risks, hedge costs and suitability with personalised guidance.',
+      'Understand the NIFTY Directional Strategy with One Capital. Explore index exposure, derivatives risks, costs and suitability with personalised guidance.',
     keywords: [
-      'NIFTY 50 hedging strategy',
+      'NIFTY directional strategy',
       'NIFTY 50 futures and options',
-      'systematic hedging',
-      'index hedge',
+      'NIFTY directional trading',
+      'index strategy',
       brand,
     ],
     opening:
-      'Explore NIFTY 50 hedging to manage equity market exposure, with clear costs, trade-offs and risk-aware guidance.',
+      'Explore our NIFTY Directional Strategy to manage equity index exposure, with clear costs, trade-offs and risk-aware guidance.',
     audience:
       'For experienced equity investors evaluating index hedges, costs and residual risks.',
     features: [

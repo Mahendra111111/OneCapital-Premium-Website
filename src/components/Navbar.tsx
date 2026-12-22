@@ -28,7 +28,6 @@ import { cn } from "../lib/utils";
 import BrandLogo from "./BrandLogo";
 import { subscribeRafScroll } from "../lib/raf-scroll";
 import { Button } from "@/src/components/ui";
-import { getOfferTree } from "../data/products";
 
 const CLIENT_LOGIN_URL = "https://onecapitalinvestment.investwell.app/app/#/login";
 
@@ -36,6 +35,7 @@ type NavLeaf = {
   name: string;
   path: string;
   icon?: LucideIcon;
+  children?: NavLeaf[];
 };
 
 type NavChild = {
@@ -50,23 +50,6 @@ type NavItem =
   | { kind: "link"; name: string; path: string }
   | { kind: "dropdown"; name: string; label: string; path?: string; children: NavChild[] };
 
-const PRODUCT_NAV = getOfferTree();
-
-function productNavChild(id: string): NavChild {
-  const node = PRODUCT_NAV.find(({ product }) => product.id === id);
-  if (!node) {
-    throw new Error(`Missing nav product: ${id}`);
-  }
-  const linkedChildren = node.children.filter(
-    (child): child is { name: string; path: string } => Boolean(child.path),
-  );
-  return {
-    name: node.product.navLabel,
-    path: node.product.path,
-    ...(linkedChildren.length > 0 ? { children: linkedChildren } : {}),
-  };
-}
-
 const NAV_ITEMS: NavItem[] = [
   { kind: "link", name: "Home", path: "/" },
   {
@@ -80,10 +63,6 @@ const NAV_ITEMS: NavItem[] = [
       { name: "Our Approach", path: "/approach", icon: Compass },
     ],
   },
-  ...(["mutual-funds", "pms-aif"] as const).map((id) => {
-    const product = productNavChild(id);
-    return { kind: "link" as const, name: product.name, path: product.path };
-  }),
   {
     kind: "dropdown",
     name: "Service",
@@ -94,13 +73,36 @@ const NAV_ITEMS: NavItem[] = [
         name: "Core pillars",
         path: "menu:core-pillars",
         children: [
-          { name: "Capital Strategy", path: "/solutions/capital-strategy", icon: Target },
+          { name: "Wealth Management", path: "/solutions/wealth-management", icon: Wallet },
           {
             name: "Portfolio Management",
             path: "/solutions/portfolio-management",
             icon: Briefcase,
           },
-          { name: "Wealth Management", path: "/solutions/wealth-management", icon: Wallet },
+          {
+            name: "Capital Strategy",
+            path: "/solutions/capital-strategy",
+            icon: Target,
+            children: [
+              {
+                name: "Options Baskets",
+                path: "/solutions/options-baskets",
+                icon: Activity,
+                children: [
+                  {
+                    name: "Passive Income Strategy",
+                    path: "/solutions/passive-income-strategy",
+                    icon: Coins,
+                  },
+                  {
+                    name: "NIFTY Directional Strategy",
+                    path: "/solutions/nifty-50-hedging",
+                    icon: Shield,
+                  },
+                ],
+              },
+            ],
+          },
         ],
       },
       {
@@ -111,17 +113,6 @@ const NAV_ITEMS: NavItem[] = [
           { name: "PMS & AIF", path: "/solutions/pms-aif", icon: Layers },
           { name: "Direct Equity", path: "/solutions/equity", icon: TrendingUp },
           { name: "Equity Baskets", path: "/solutions/equity-baskets", icon: LayoutGrid },
-          { name: "Options Baskets", path: "/solutions/options-baskets", icon: Activity },
-          {
-            name: "Passive Income Strategy",
-            path: "/solutions/passive-income-strategy",
-            icon: Coins,
-          },
-          {
-            name: "NIFTY 50 Hedging Strategy",
-            path: "/solutions/nifty-50-hedging",
-            icon: Shield,
-          },
           {
             name: "Investment Advisory",
             path: "/solutions/investment-advisory",
@@ -158,15 +149,14 @@ const SURFACE_DROPDOWN = {
 
 const DESKTOP_MENU_CLOSE_MS = 160;
 
+function pathMatchesLeaf(pathname: string, node: NavLeaf): boolean {
+  const basePath = node.path.split("#")[0];
+  if (pathname === node.path || (basePath.length > 1 && pathname === basePath)) return true;
+  return node.children?.some((nested) => pathMatchesLeaf(pathname, nested)) ?? false;
+}
+
 function pathMatchesChild(pathname: string, child: NavChild): boolean {
-  const basePath = child.path.split("#")[0];
-  if (pathname === child.path || (basePath.length > 1 && pathname === basePath)) return true;
-  return (
-    child.children?.some((nested) => {
-      const nestedBase = nested.path.split("#")[0];
-      return pathname === nested.path || (nestedBase.length > 1 && pathname === nestedBase);
-    }) ?? false
-  );
+  return pathMatchesLeaf(pathname, child);
 }
 
 function pathMatchesItem(pathname: string, item: NavItem): boolean {
@@ -212,30 +202,47 @@ function DropdownRow({
   icon: Icon,
   active,
   onNavigate,
+  depth = 0,
 }: {
   name: string;
   path: string;
   icon?: LucideIcon;
   active: boolean;
   onNavigate: () => void;
+  depth?: number;
 }) {
   return (
     <Link
       to={path}
       role="menuitem"
       onClick={onNavigate}
-      className="group/item flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-black/[0.04]"
+      className={cn(
+        "group/item flex items-center gap-3 rounded-lg px-2 transition-colors hover:bg-black/[0.04]",
+        depth === 0 ? "min-h-11 py-2" : "min-h-9 py-1.5",
+      )}
     >
       <span
-        className="inline-flex size-7 shrink-0 items-center justify-center text-neutral-600 transition-colors group-hover/item:text-neutral-900"
+        className={cn(
+          "inline-flex shrink-0 items-center justify-center transition-colors",
+          depth === 0
+            ? "size-7 text-neutral-600 group-hover/item:text-neutral-900"
+            : "size-6 text-neutral-500 group-hover/item:text-neutral-800",
+        )}
         aria-hidden
       >
-        {Icon ? <Icon className="h-5 w-5" strokeWidth={1.75} /> : null}
+        {Icon ? (
+          <Icon className={depth === 0 ? "h-5 w-5" : "h-4 w-4"} strokeWidth={1.75} />
+        ) : null}
       </span>
       <span
         className={cn(
-          "relative inline-block text-base font-medium tracking-tight transition-colors",
-          active ? "text-neutral-900" : "text-neutral-800 group-hover/item:text-neutral-900",
+          "relative inline-block tracking-tight transition-colors",
+          depth === 0 ? "text-base font-medium" : "text-[0.9375rem] font-medium",
+          active
+            ? "text-neutral-900"
+            : depth === 0
+              ? "text-neutral-800 group-hover/item:text-neutral-900"
+              : "text-neutral-700 group-hover/item:text-neutral-900",
         )}
       >
         {name}
@@ -248,16 +255,57 @@ function DropdownRow({
   );
 }
 
+function DropdownBranch({
+  node,
+  pathname,
+  onNavigate,
+  depth = 0,
+}: {
+  node: NavLeaf;
+  pathname: string;
+  onNavigate: () => void;
+  depth?: number;
+}) {
+  const children = node.children ?? [];
+  return (
+    <li>
+      <DropdownRow
+        name={node.name}
+        path={node.path}
+        icon={node.icon}
+        active={pathname === node.path}
+        onNavigate={onNavigate}
+        depth={depth}
+      />
+      {children.length > 0 ? (
+        <ul className="ml-5 mt-0.5 flex flex-col gap-0.5 border-l border-neutral-200 pl-3">
+          {children.map((child) => (
+            <DropdownBranch
+              key={child.path}
+              node={child}
+              pathname={pathname}
+              onNavigate={onNavigate}
+              depth={depth + 1}
+            />
+          ))}
+        </ul>
+      ) : null}
+    </li>
+  );
+}
+
 function NestedNavLinks({
   open,
   items,
   pathname,
   onNavigate,
+  depth = 0,
 }: {
   open: boolean;
   items: NavLeaf[];
   pathname: string;
   onNavigate?: () => void;
+  depth?: number;
 }) {
   return (
     <div
@@ -268,9 +316,15 @@ function NestedNavLinks({
       inert={!open}
       aria-hidden={!open}
     >
-      <ul className="ml-1 flex min-h-0 flex-col overflow-hidden border-l border-white/10">
+      <ul
+        className={cn(
+          "flex min-h-0 flex-col overflow-hidden border-l border-white/10",
+          depth === 0 ? "ml-1" : "ml-3 mt-0.5",
+        )}
+      >
         {items.map((item) => {
           const itemActive = pathname === item.path;
+          const nested = item.children ?? [];
           return (
             <li key={item.path}>
               <Link
@@ -278,12 +332,22 @@ function NestedNavLinks({
                 onClick={onNavigate}
                 tabIndex={open ? undefined : -1}
                 className={cn(
-                  "group block w-fit py-1.5 pl-3 text-base transition-colors",
-                  itemActive ? "text-white" : "text-white/90 hover:text-white",
+                  "group block w-fit py-1.5 pl-3 transition-colors",
+                  depth === 0 ? "text-base" : "text-[0.9375rem]",
+                  itemActive ? "text-white" : "text-white/85 hover:text-white",
                 )}
               >
                 {item.name}
               </Link>
+              {nested.length > 0 ? (
+                <NestedNavLinks
+                  open={open}
+                  items={nested}
+                  pathname={pathname}
+                  onNavigate={onNavigate}
+                  depth={depth + 1}
+                />
+              ) : null}
             </li>
           );
         })}
@@ -412,15 +476,12 @@ function DesktopDropdown({
                     </strong>
                     <ul className="flex flex-col gap-0.5">
                       {leaves.map((leaf) => (
-                        <li key={leaf.path}>
-                          <DropdownRow
-                            name={leaf.name}
-                            path={leaf.path}
-                            icon={leaf.icon}
-                            active={pathname === leaf.path}
-                            onNavigate={handleLinkClick}
-                          />
-                        </li>
+                        <DropdownBranch
+                          key={leaf.path}
+                          node={leaf}
+                          pathname={pathname}
+                          onNavigate={handleLinkClick}
+                        />
                       ))}
                     </ul>
                   </div>
@@ -804,8 +865,8 @@ export default function Navbar() {
                           <ul className="flex flex-col gap-1">
                             {group.items.map((child) => {
                               const nested = child.children ?? [];
-                              const nestedActive = nested.some(
-                                (item) => location.pathname === item.path,
+                              const nestedActive = nested.some((leaf) =>
+                                pathMatchesLeaf(location.pathname, leaf),
                               );
                               const nestedOpen =
                                 nestedActive || mobileNestedPath === child.path;
