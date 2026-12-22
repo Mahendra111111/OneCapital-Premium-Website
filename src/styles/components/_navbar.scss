@@ -51,7 +51,7 @@
 
   // Mega panel: never wider than viewport; stay on-screen when trigger is near edges
   .oc-nav-mega-panel {
-    width: min(40rem, calc(100vw - 2rem));
+    width: min(46rem, calc(100vw - 2rem));
     max-width: calc(100vw - 2rem);
     min-width: 0;
   }

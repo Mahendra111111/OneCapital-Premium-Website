@@ -217,7 +217,7 @@ function DropdownRow({
       role="menuitem"
       onClick={onNavigate}
       className={cn(
-        "group/item flex items-center gap-3 rounded-lg px-2 transition-colors hover:bg-black/[0.04]",
+        "group/item flex items-center gap-2.5 rounded-lg px-2 transition-colors hover:bg-black/[0.04]",
         depth === 0 ? "min-h-11 py-2" : "min-h-9 py-1.5",
       )}
     >
@@ -236,7 +236,7 @@ function DropdownRow({
       </span>
       <span
         className={cn(
-          "relative inline-block tracking-tight transition-colors",
+          "relative inline-block whitespace-nowrap tracking-tight transition-colors",
           depth === 0 ? "text-base font-medium" : "text-[0.9375rem] font-medium",
           active
             ? "text-neutral-900"
@@ -278,7 +278,7 @@ function DropdownBranch({
         depth={depth}
       />
       {children.length > 0 ? (
-        <ul className="ml-5 mt-0.5 flex flex-col gap-0.5 border-l border-neutral-200 pl-3">
+        <ul className="ml-4 mt-0.5 flex flex-col gap-0.5 border-l border-neutral-200 pl-2.5">
           {children.map((child) => (
             <DropdownBranch
               key={child.path}
