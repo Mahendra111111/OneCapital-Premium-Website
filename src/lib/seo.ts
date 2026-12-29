@@ -268,6 +268,7 @@ export function buildLocalBusinessJsonLd(): Record<string, unknown> {
       { '@type': 'City', name: 'Mumbai' },
       { '@type': 'City', name: 'Nashik' },
       { '@type': 'City', name: 'Kolhapur' },
+      { '@type': 'City', name: 'Nagpur' },
       {
         '@type': 'AdministrativeArea',
         name: `${COMPANY.hqRegion}, India`,

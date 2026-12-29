@@ -33,12 +33,12 @@ export const CONTACT_PAGE_COPY = {
 
 export const CONTACT_SEO = {
   title: `Contact & Consultation | ${COMPANY.brandName}`,
-  description: `Book a wealth management consultation with ${COMPANY.brandName} in ${COMPANY.hqCity}. Reach our team for advisory, mutual funds, PMS, and portfolio conversations.`,
+  description: `Book a wealth management consultation with ${COMPANY.brandName}. Reach our team for advisory, mutual funds, PMS, and portfolio conversations.`,
   keywords: [
-    'wealth management consultation Pune',
+    'wealth management consultation',
     'One Capital contact',
     'book consultation Maharashtra',
-    'PMS AIF advisory Pune',
+    'PMS AIF advisory',
   ],
 } as const;
 

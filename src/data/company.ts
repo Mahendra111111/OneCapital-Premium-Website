@@ -26,14 +26,15 @@ export const COMPANY = {
   phone: '+91 84848 95622',
   /** E.164 for tel: links. */
   phoneHref: 'tel:+918484895622',
-  /** Regional offices (Pune HQ + Mumbai, Kolhapur, Nashik). */
-  officeCount: 4,
-  email: 'onecapital0404@gmail.com',
+  /** Regional offices (Pune HQ + Mumbai, Kolhapur, Nashik, Nagpur). */
+  officeCount: 5,
+  officeCitiesPhrase: 'Pune, Mumbai, Nashik, Kolhapur, and Nagpur',
+  email: 'support@onecapital.in',
   /** Live-site footer positioning — aspirational brand voice, not a performance claim. */
   tagline: "Wealth isn't built by chance. It's built by strategy.",
   /** LinkedIn company about — shortened for UI. */
   shortAbout:
-    'A Pune-based wealth advisory firm helping high-net-worth investors, founders, and families protect and compound capital through bespoke PMS, AIFs, and strategic mutual fund advisory.',
+    'A wealth advisory firm helping high-net-worth investors, founders, and families protect and compound capital through bespoke PMS, AIFs, and strategic mutual fund advisory.',
   /** Live-site hero support line — product focus without invented returns. */
   heroSupport:
     'Research first. Strategy next. Investment last.',

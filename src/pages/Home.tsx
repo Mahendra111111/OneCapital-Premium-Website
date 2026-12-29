@@ -64,7 +64,7 @@ export default function Home() {
       <HeroEditorial
         variant="cinematic"
         backgroundImage="/images/hero-wealth.jpg"
-        eyebrow="WEALTH MANAGEMENT · PUNE"
+        eyebrow="WEALTH MANAGEMENT"
         title={HOME_SEO.h1}
         titleClassName="text-[1.25rem] sm:text-3xl md:text-[2.35rem] lg:text-[2.65rem] xl:text-[3rem] 2xl:text-[3.35rem] leading-[1.15] sm:leading-[1.12] font-medium tracking-tight"
         description={COMPANY_HERO_SUPPORT}

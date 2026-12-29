@@ -42,6 +42,9 @@ function SplitChars({
 }
 
 type CollageConfig = {
+  gifSrc: string;
+  gifAlt: string;
+  netWorthLabel: string;
   netWorthValue: string;
   netWorthSub: string;
   returnsLabel?: string;
@@ -63,30 +66,40 @@ interface PillarCardData {
 const PILLAR_CARDS: PillarCardData[] = [
   {
     id: 'capital-strategy',
-    href: '/solutions/capital-strategy',
-    title: 'Your Partner in Long-Term Wealth Creation.',
+    href: '/solutions/mutual-funds',
+    title: 'Mutual funds, mapped to your goals.',
     description:
-      'Your financial journey deserves a smarter beginning. Invest consistently in mutual funds and give your long-term goals an opportunity to grow.',
-    buttonText: 'Explore Strategic Allocation',
+      'SIP or lumpsum, chosen after goals, risk and horizon are clear. One Capital is an AMFI-registered mutual fund distributor (ARN-330868). Market values can fall.',
+    buttonText: 'Explore mutual funds',
     collage: {
-      netWorthValue: '₹0.46 Cr',
-      netWorthSub: 'Illustrative allocation view',
-      returnsValue: '7.82%',
+      gifSrc: '/images/cards/mutual-funds.gif',
+      gifAlt: 'Animated mutual fund SIP and review visual',
+      netWorthLabel: 'AMFI ARN',
+      netWorthValue: '330868',
+      netWorthSub: 'Valid through 09/06/2028',
+      returnsLabel: 'Plan type',
+      returnsValue: 'Regular',
+      returnsTrend: false,
       advisorImage: '/images/clients/client-man-1.png',
       advisorAlt: 'Client portrait',
     },
   },
   {
     id: 'portfolio-management',
-    href: '/solutions/portfolio-management',
-    title: 'PMS & AIFs, managed for you.',
+    href: '/solutions/pms-aif',
+    title: 'PMS & AIFs, with the rules first.',
     description:
-      'A focused stock portfolio in your Demat, plus select alternative funds. You see every holding. We review it every quarter.',
+      'PMS securities sit in your Demat. AIFs are pooled units. Standard minimums are ₹50 lakh for PMS and ₹1 crore for AIF, with stated exceptions. APMI registrant APRN07406.',
     buttonText: 'Explore PMS & AIFs',
     collage: {
-      netWorthValue: '₹2.1 Cr+',
-      netWorthSub: 'Illustrative PMS sleeve',
-      returnsValue: '12.4%',
+      gifSrc: '/images/cards/pms-aif.gif',
+      gifAlt: 'Animated PMS and AIF eligibility visual',
+      netWorthLabel: 'PMS minimum',
+      netWorthValue: '₹50 lakh',
+      netWorthSub: 'Generally, with exceptions',
+      returnsLabel: 'AIF minimum',
+      returnsValue: '₹1 Cr',
+      returnsTrend: false,
       advisorImage: '/images/clients/client-man-2.jpg',
       advisorAlt: 'Client portrait',
     },
@@ -96,13 +109,16 @@ const PILLAR_CARDS: PillarCardData[] = [
     href: '/solutions/wealth-management',
     title: 'Tax, cash & the next generation.',
     description:
-      'Smarter tax planning, emergency money when you need it, and a clear plan for your family—so market swings do not throw you off course.',
+      'A plan for tax, emergency cash, nominations and succession — so a market move does not decide the next family step.',
     buttonText: 'Explore wealth planning',
     collage: {
-      netWorthValue: 'Family office',
-      netWorthSub: 'Liquidity · tax · succession',
-      returnsLabel: 'Focus',
-      returnsValue: 'On plan',
+      gifSrc: '/images/cards/wealth-planning.gif',
+      gifAlt: 'Animated wealth planning visual for tax, liquidity and succession',
+      netWorthLabel: 'Planning focus',
+      netWorthValue: 'Tax · cash',
+      netWorthSub: 'Liquidity · nominations',
+      returnsLabel: 'Review',
+      returnsValue: 'With you',
       returnsTrend: false,
       advisorImage: '/images/clients/client-man-3.png',
       advisorAlt: 'Client portrait',
@@ -172,6 +188,9 @@ function Card({ card, i, progress, range, targetScale, stack }: CardProps) {
 
           <div className="oc-pillar-visual">
             <WealthCollageVisual
+              gifSrc={card.collage.gifSrc}
+              gifAlt={card.collage.gifAlt}
+              netWorthLabel={card.collage.netWorthLabel}
               netWorthValue={card.collage.netWorthValue}
               netWorthSub={card.collage.netWorthSub}
               returnsLabel={card.collage.returnsLabel}

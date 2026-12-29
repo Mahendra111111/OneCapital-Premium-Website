@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
@@ -8,6 +8,8 @@ import { cn } from '@/src/lib/utils';
 gsap.registerPlugin(useGSAP);
 
 export type WealthCollageVisualProps = {
+  gifSrc: string;
+  gifAlt: string;
   netWorthLabel?: string;
   netWorthValue: string;
   netWorthSub: string;
@@ -27,6 +29,8 @@ export type WealthCollageVisualProps = {
  * Markup/layout in `_wealth-collage.scss`; tokens from `--oc-color-*`.
  */
 export function WealthCollageVisual({
+  gifSrc,
+  gifAlt,
   netWorthLabel = 'Portfolio value',
   netWorthValue,
   netWorthSub,
@@ -40,8 +44,6 @@ export function WealthCollageVisual({
   className,
 }: WealthCollageVisualProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<SVGPathElement>(null);
-  const gradId = `oc-wealth-area-${useId().replace(/:/g, '')}`;
 
   useGSAP(
     () => {
@@ -60,20 +62,6 @@ export function WealthCollageVisual({
         });
       });
 
-      const line = lineRef.current;
-      if (line) {
-        const length = line.getTotalLength();
-        gsap.fromTo(
-          line,
-          { strokeDasharray: length, strokeDashoffset: length },
-          {
-            strokeDashoffset: 0,
-            duration: 1.8,
-            ease: 'power2.out',
-            delay: 0.15,
-          },
-        );
-      }
     },
     { scope: rootRef },
   );
@@ -83,38 +71,17 @@ export function WealthCollageVisual({
       ref={rootRef}
       className={cn('oc-wealth-collage', className)}
       data-oc-wealth-collage
-      aria-hidden="true"
     >
       <div className="oc-wealth-collage__plane" />
 
-      {/* Growth chart — adapted from Savvy right-column SVG */}
       <div className="oc-wealth-collage__chart-wrap">
-        <svg
-          className="oc-wealth-collage__chart"
-          viewBox="0 0 800 500"
-          preserveAspectRatio="none"
-          role="presentation"
-        >
-          <defs>
-            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#EADDCE" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#EADDCE" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M -50 450 L -10 430 L 30 440 L 70 380 L 110 390 L 150 320 L 190 350 L 230 280 L 270 290 L 310 210 L 350 240 L 390 180 L 430 200 L 470 120 L 510 160 L 550 90 L 590 110 L 630 40 L 670 70 L 710 -20 L 750 10 L 850 -50 L 850 550 L -50 550 Z"
-            fill={`url(#${gradId})`}
-          />
-          <path
-            ref={lineRef}
-            d="M -50 450 L -10 430 L 30 440 L 70 380 L 110 390 L 150 320 L 190 350 L 230 280 L 270 290 L 310 210 L 350 240 L 390 180 L 430 200 L 470 120 L 510 160 L 550 90 L 590 110 L 630 40 L 670 70 L 710 -20 L 750 10 L 850 -50"
-            fill="none"
-            stroke="#D3C9BA"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <img
+          src={gifSrc}
+          alt={gifAlt}
+          className="oc-wealth-collage__chart h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
       <div className="oc-wealth-collage__stage">

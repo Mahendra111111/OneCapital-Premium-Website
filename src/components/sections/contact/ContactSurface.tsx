@@ -12,7 +12,7 @@ export function ContactSurface({ children, className }: ContactSurfaceProps) {
     <div
       className={cn(
         'relative min-w-0 overflow-hidden rounded-2xl sm:rounded-3xl',
-        'border border-white/15 bg-black/45 backdrop-blur-xl md:backdrop-blur-2xl',
+        'border border-white/20 bg-black',
         'p-5 pt-6 sm:p-7 sm:pt-8 md:p-8 md:pt-9',
         'shadow-[0_24px_64px_-20px_rgba(0,0,0,0.75)]',
         className,

@@ -79,6 +79,16 @@ const OFFICE_SEEDS: OfficeSeed[] = [
     quote: 'Regional Office • Strategic Portfolio Management',
     headline: 'Nashik Office',
   },
+  {
+    id: 'nagpur',
+    city: 'Nagpur',
+    region: 'Maharashtra',
+    lat: 21.1458,
+    lng: 79.0882,
+    order: 5,
+    quote: 'Regional Office • Vidarbha Wealth Advisory',
+    headline: 'Nagpur Office',
+  },
 ];
 
 export const OFFICE_LOCATIONS: OfficeLocation[] =

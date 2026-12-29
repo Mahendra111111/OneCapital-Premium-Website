@@ -69,16 +69,16 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
     path: '/solutions/mutual-funds',
     navLabel: 'Mutual Funds',
     title: 'Mutual Funds',
-    seoTitle: 'Mutual Funds Services in Pune - Best Mutual Funds Advisor in Pune',
+    seoTitle: 'Mutual Funds Services - Mutual Fund Advisor | One Capital',
     seoDescription:
-      'Explore mutual fund services in Pune with OneCapital. Discover mutual fund investment options and diversified investment solutions aligned with your financial goals.',
+      'Explore mutual fund services with OneCapital. Discover mutual fund investment options and diversified investment solutions aligned with your financial goals.',
     keywords: [
       'Mutual Fund investment in India',
       'best platform for mutual fund investment',
       'mutual fund investment guide',
       'mutual fund investment advisor',
-      'mutual fund advisor in pune',
-      'best mutual fund advisor in pune',
+      'mutual fund advisor',
+      'best mutual fund advisor',
       'best mutual fund advisor in India',
     ],
     opening:
@@ -113,7 +113,7 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
       'PMS India',
       'alternative investment funds',
       'AIF India',
-      'PMS Pune',
+      'PMS India',
       brand,
     ],
     opening:
@@ -139,7 +139,7 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
       'portfolio management services',
       'PMS India',
       'custom equity portfolio',
-      'PMS Pune',
+      'PMS India',
       brand,
     ],
     opening:
@@ -200,14 +200,14 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
     navLabel: 'Direct Equity',
     title: 'Direct Equity',
     headline: 'Equity',
-    seoTitle: 'Best Equity Advisor in Pune - Top Equity Consultants in Pune',
+    seoTitle: 'Equity Advisor - Equity Consultants | One Capital',
     seoDescription:
-      'Discover the best equity advisor in Pune for expert market insights, strategic investment planning, and personalised portfolio guidance. Connect with top equity consultants in Pune to make informed investment decisions.',
+      'Discover equity advisory for expert market insights, strategic investment planning, and personalised portfolio guidance.',
     keywords: [
       'equity advisor',
       'best equity advisor in India',
-      'equity advisor in Pune',
-      'best equity advisor in Pune',
+      'equity advisor in India',
+      'best equity advisor in India',
     ],
     opening:
       'Invest in listed businesses with a considered approach to research, risk and your long-term financial goals',
@@ -234,12 +234,12 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
     navLabel: 'Equity Baskets',
     title: 'Equity Baskets',
     headline: 'Baskets',
-    seoTitle: 'Equity Baskets and Stock Advisory Services in Pune',
+    seoTitle: 'Equity Baskets and Stock Advisory Services | One Capital',
     seoDescription:
-      'Equity baskets and expert stock advisory services in Pune with strategic investment insights, portfolio guidance, and research-backed recommendations to help you make informed investment decisions.',
+      'Equity baskets and stock advisory with strategic investment insights, portfolio guidance, and research-backed recommendations.',
     keywords: [
       'equity baskets services in india',
-      'equity baskets in pune',
+      'equity baskets in India',
       'equity baskets in india',
       'equity baskets advisor',
     ],
@@ -268,12 +268,12 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
     navLabel: 'Options Baskets',
     title: 'Options Baskets',
     headline: 'Options',
-    seoTitle: 'Options Baskets Services in Pune - Option Basket Advisor in Pune',
+    seoTitle: 'Options Baskets Services | One Capital',
     seoDescription:
-      'Expert Options Baskets Services in Pune with a trusted Option Basket Advisor in Pune. Get research-backed options strategies and portfolio solutions aligned with your financial goals and risk appetite.',
+      'Options baskets with research-backed strategies and portfolio solutions aligned with your financial goals and risk appetite.',
     keywords: [
       'options baskets services in india',
-      'options baskets in pune',
+      'options baskets in India',
       'options baskets in india',
       'options baskets advisor',
     ],
@@ -301,9 +301,9 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
     navLabel: 'Passive Income',
     title: 'Passive Income Strategy',
     headline: 'Passive Income',
-    seoTitle: 'Passive Income Services in Pune - Passive Income Strategist',
+    seoTitle: 'Passive Income Services | One Capital',
     seoDescription:
-      'Discover expert Passive Income Services in Pune with a trusted Passive Income Strategist. Explore smart wealth-building strategies and create sustainable income streams to achieve long-term financial freedom.',
+      'Explore passive income strategies and wealth-building approaches aligned with your financial goals.',
     keywords: [
       'passive income',
       'passive income ideas',
@@ -385,14 +385,14 @@ export const PRODUCT_OFFERS: ProductOffer[] = [
     navLabel: 'Investment Advisory',
     title: 'Investment Advisory',
     headline: 'Investment',
-    seoTitle: 'Investment Advisor in Pune - Best Investment Advisor Services',
+    seoTitle: 'Investment Advisor | One Capital',
     seoDescription:
-      'Best investment advisor in Pune for expert financial guidance, personalised investment strategies, wealth creation, and portfolio management. Get investment solutions tailored to your financial goals.',
+      'Investment advisory for expert financial guidance, personalised investment strategies, wealth creation, and portfolio management.',
     keywords: [
       'investment advisor',
       'best investment advisor in india',
       'investment advisor bangalore',
-      'investment advisor in pune',
+      'investment advisor in India',
     ],
     opening:
       'Personalised investment guidance shaped by your goals, risk profile and the decisions that matter to you.',

@@ -76,7 +76,7 @@ export default function Approach() {
     path: '/approach',
     keywords: [
       'investment research process',
-      'wealth management approach Pune',
+      'wealth management approach',
       `${COMPANY.brandName} advisory process`,
     ],
     type: 'website',

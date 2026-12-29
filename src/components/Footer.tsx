@@ -4,8 +4,45 @@ import BrandLogo from "./BrandLogo";
 import { Button } from "@/src/components/ui";
 import { AppDownloadCard } from "./AppDownloadCard";
 import { SocialLinks } from "./SocialLinks";
+import { CALCULATOR_CARDS } from "@/src/data/calculators";
 import { COMPANY } from "@/src/data/company";
-import { getOfferTree } from "@/src/data/products";
+
+type FooterStrategy = {
+  name: string;
+  path: string;
+  children?: ReadonlyArray<{ name: string; path: string }>;
+};
+
+const FOOTER_STRATEGIES: readonly FooterStrategy[] = [
+  { name: "Investment Advisory", path: "/solutions/investment-advisory" },
+  {
+    name: "Options Baskets",
+    path: "/solutions/options-baskets",
+    children: [
+      {
+        name: "Passive Income Strategy",
+        path: "/solutions/passive-income-strategy",
+      },
+      {
+        name: "NIFTY Directional Strategy",
+        path: "/solutions/nifty-50-hedging",
+      },
+    ],
+  },
+  {
+    name: "Direct Equity",
+    path: "/solutions/equity",
+    children: [{ name: "Equity Baskets", path: "/solutions/equity-baskets" }],
+  },
+  {
+    name: "Calculators",
+    path: "/calculators",
+    children: CALCULATOR_CARDS.map((card) => ({
+      name: card.shortTitle,
+      path: card.path,
+    })),
+  },
+];
 
 export default function Footer() {
   return (
@@ -35,42 +72,32 @@ export default function Footer() {
             <h4 className="text-sm uppercase tracking-wider font-mono text-text-muted mb-2">
               Strategies
             </h4>
-            {getOfferTree()
-              .filter((node) => node.children.length > 0)
-              .map((node) => (
-                <div key={node.product.id} className="flex flex-col items-center md:items-start gap-2">
-                  <Link
-                    to={node.product.path}
-                    className="text-base text-white/80 hover:text-white transition-colors w-fit"
-                  >
-                    {node.product.navLabel}
-                  </Link>
-                  <ul className="flex flex-col items-center md:items-start gap-2.5 md:border-l md:border-white/10 md:pl-3">
-                    {node.children.map((child) => (
-                      <li key={child.path ?? `${node.product.id}-${child.name}`}>
-                        {child.path ? (
-                          <Link
-                            to={child.path}
-                            className="text-[15px] text-white/60 hover:text-white transition-colors w-fit"
-                          >
-                            {child.name}
-                          </Link>
-                        ) : (
-                          <span className="text-[15px] text-white/60 w-fit">
-                            {child.name}
-                          </span>
-                        )}
-                      </li>
+            {FOOTER_STRATEGIES.map((item) => (
+              <div
+                key={item.path}
+                className="flex flex-col items-center md:items-start gap-2"
+              >
+                <Link
+                  to={item.path}
+                  className="text-base text-white/80 hover:text-white transition-colors w-fit"
+                >
+                  {item.name}
+                </Link>
+                {item.children?.length ? (
+                  <div className="flex flex-col items-center md:items-start gap-1.5 md:pl-3">
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.path}
+                        to={child.path}
+                        className="text-sm text-white/55 hover:text-white transition-colors w-fit"
+                      >
+                        {child.name}
+                      </Link>
                     ))}
-                  </ul>
-                </div>
-              ))}
-            <Link
-              to="/calculators"
-              className="text-base text-white/80 hover:text-white transition-colors w-fit"
-            >
-              Calculators
-            </Link>
+                  </div>
+                ) : null}
+              </div>
+            ))}
           </div>
 
           {/* Company */}

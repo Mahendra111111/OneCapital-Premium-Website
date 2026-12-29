@@ -16,7 +16,7 @@ export type SolutionPillar = {
 };
 
 /**
- * Advisory disciplines, in working order: capital strategy (the plan),
+ * Advisory disciplines, in working order: Capital Market Strategy (the plan),
  * portfolio management (the investments), wealth management (liquidity,
  * concentration, tax, and nominations around that capital).
  * Mutual funds, PMS, and AIFs belong inside portfolio management.
@@ -26,7 +26,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
   {
     id: 'capital-strategy',
     index: '01',
-    title: 'Capital Strategy',
+    title: 'Capital Market Strategy',
     summary:
       'Goals, risk, and the asset mix are written down before a mutual fund, PMS, or AIF is chosen.',
     services: [

@@ -37,8 +37,7 @@ export function OfficesPresenceSection() {
                   {HOME_SEO.h2.approach}
                 </SectionHeading>
                 <BodyText className="text-base md:text-lg max-w-xl text-text-muted leading-relaxed">
-                  {HOME_SEO.approachIntro} Based in Pune, with offices in Mumbai, Nashik, and
-                  Kolhapur.
+                  {HOME_SEO.approachIntro} Offices in Pune, Mumbai, Nashik, Kolhapur, and Nagpur.
                 </BodyText>
                 <div className="mt-2 flex flex-wrap gap-3">
                   <Button to="/approach" variant="outline" size="sm" arrow="right">

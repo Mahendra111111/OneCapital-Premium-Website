@@ -61,7 +61,7 @@ const CONTINUATIONS: Record<string, Continuation> = {
       {
         pillarId: 'capital-strategy',
         kicker: 'Explore strategy',
-        line: 'Connect your financial goals, time horizons and appetite for risk through a structured capital strategy.',
+        line: 'Connect your financial goals, time horizons and appetite for risk through a structured Capital Market Strategy.',
       },
       {
         pillarId: 'portfolio-management',

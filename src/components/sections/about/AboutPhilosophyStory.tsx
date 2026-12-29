@@ -58,7 +58,7 @@ export function AboutPhilosophyStory() {
                   Institutional Roots
                 </p>
                 <p className="text-sm text-white/90 font-sans">
-                  A Pune-based practice focused on disciplined advisory and long-term planning.
+                  A practice focused on disciplined advisory and long-term planning.
                 </p>
               </div>
             </div>
@@ -84,7 +84,7 @@ export function AboutPhilosophyStory() {
             <div className="space-y-5 text-base sm:text-lg text-text-muted font-light leading-relaxed">
               <p>
                 <strong className="text-white font-medium">One Capital</strong> (
-                One Capital Investment Private Limited) is a Pune-based financial services firm
+                One Capital Investment Private Limited) is a financial services firm
                 focused on helping individuals and businesses grow wealth through strategic,
                 disciplined investment solutions.
               </p>

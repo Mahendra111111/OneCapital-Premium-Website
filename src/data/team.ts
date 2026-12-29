@@ -48,7 +48,7 @@ export const teamMembers: TeamMember[] = [
     name: 'Wealth Planning Desk',
     role: 'Wealth Planning',
     description:
-      'Supports individuals and businesses with long-term wealth planning, tax-aware conversations, and risk awareness — coordinated from Pune headquarters with local access in Mumbai, Kolhapur, and Nashik.',
+      'Supports individuals and businesses with long-term wealth planning, tax-aware conversations, and risk awareness — with local access in Pune, Mumbai, Kolhapur, Nashik, and Nagpur.',
     category: 'Wealth Planning',
     image: '/images/team/member-avatar.png',
     imagePosition: 'center',

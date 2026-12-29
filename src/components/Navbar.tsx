@@ -80,7 +80,7 @@ const NAV_ITEMS: NavItem[] = [
             icon: Briefcase,
           },
           {
-            name: "Capital Strategy",
+            name: "Capital Market Strategy",
             path: "/solutions/capital-strategy",
             icon: Target,
             children: [

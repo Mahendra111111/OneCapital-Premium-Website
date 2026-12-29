@@ -41,15 +41,11 @@
 }
 
 .oc-wealth-collage__chart {
-  width: 125%;
-  height: auto;
-  max-height: 100%;
-  translate: 6% 8%;
-  opacity: 0.9;
-
-  @include mix.bp-up("lg") {
-    translate: 8% 12%;
-  }
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  opacity: 0.96;
 }
 
 .oc-wealth-collage__stage {

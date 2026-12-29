@@ -64,7 +64,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: [
       'what is amc in mutual fund',
       'what is the role of amc in mutual fund',
-      'mutual fund advisor in pune',
+      'mutual fund advisor in India',
     ],
     excerpt:
       'AMC stands for Asset Management Company — the SEBI-regulated institution that pools investor capital and manages mutual fund schemes professionally.',
@@ -416,17 +416,17 @@ export const BLOG_POSTS: BlogPost[] = [
         kind: 'p',
         text: 'However, professional fund management does not remove market risk. Mutual fund investments are subject to market risks, and investors should read scheme-related documents carefully.',
       },
-      { kind: 'h2', text: 'How Can a Mutual Fund Advisor in Pune Help You Choose the Right AMC?' },
+      { kind: 'h2', text: 'How Can a Mutual Fund Advisor Help You Choose the Right AMC?' },
       {
         kind: 'p',
         text: 'Selecting a mutual fund scheme involves more than comparing returns or choosing a popular fund house. Investors should consider their financial goals, investment horizon, risk appetite and overall portfolio allocation.',
       },
       {
         kind: 'p',
-        text: 'If you are looking for a mutual fund advisor in Pune, professional guidance can help you understand different mutual fund categories and evaluate schemes offered by various AMCs.',
+        text: 'If you are looking for a mutual fund advisor, professional guidance can help you understand different mutual fund categories and evaluate schemes offered by various AMCs.',
         link: {
           href: '/solutions/mutual-funds',
-          label: 'mutual fund advisor in Pune',
+          label: 'mutual fund advisor',
         },
       },
       { kind: 'p', text: 'A mutual fund professional can help you with:' },
@@ -442,7 +442,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         kind: 'p',
-        text: 'At OneCapital, investors can explore mutual fund services, portfolio management, capital strategy and wealth management solutions to make more informed financial decisions.',
+        text: 'At OneCapital, investors can explore mutual fund services, portfolio management, Capital Market Strategy and wealth management solutions to make more informed financial decisions.',
       },
       {
         kind: 'p',

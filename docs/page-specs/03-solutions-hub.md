@@ -16,7 +16,7 @@ Internal section sequence (from SolutionsCatalogue):
 1. **Hero Section** — Products headline + product index nav
 2. **What We Offer** — Research statement + product groups (OfferGroup components with GSAP pin)
 3. **Investment Advisory** — Statement + body
-4. **Solution Pillars** (Mandate components × 3) — Wealth Management, Portfolio Management, Capital Strategy (alternating bg)
+4. **Solution Pillars** (Mandate components × 3) — Wealth Management, Portfolio Management, Capital Market Strategy (alternating bg)
 5. **Trust Band** — Headline + numbered points + CTA
 
 ---
@@ -121,7 +121,7 @@ Internal section sequence (from SolutionsCatalogue):
 **Pillars Rendered:**
 1. Wealth Management (tone: dark)
 2. Portfolio Management (tone: light)
-3. Capital Strategy (tone: dark)
+3. Capital Market Strategy (tone: dark)
 
 #### Mandate Layout
 

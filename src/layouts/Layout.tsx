@@ -294,9 +294,9 @@ function AppShell({ children }: { children?: ReactNode }) {
           <div className="pointer-events-auto">
             <ChatWidget embedded />
           </div>
-          <div className="pointer-events-auto hidden md:block">
-            <AppDownloadFloatingWidget embedded />
-          </div>
+        </div>
+        <div className="pointer-events-none fixed z-[var(--z-toast)] right-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] hidden overflow-visible md:block">
+          <AppDownloadFloatingWidget embedded />
         </div>
         {children}
       </div>

@@ -19,14 +19,14 @@ export const TEAM_PAGE = {
   gallery: {
     eyebrow: 'Culture & Conviction',
     heading: 'In The Rooms Where Wealth Is Built.',
-    body: `True wealth isn’t created by chance or managed in isolation. From high-conviction strategy sessions at our ${COMPANY.hqCity} headquarters to private advisory roundtables across Mumbai, Kolhapur, and Nashik — step inside the culture, research, and relentless execution behind One Capital.`,
+    body: `True wealth isn’t created by chance or managed in isolation. From high-conviction strategy sessions at headquarters to private advisory roundtables across ${COMPANY.officeCitiesPhrase} — step inside the culture, research, and relentless execution behind One Capital.`,
   },
 
   cta: {
     line1: 'Ready to start',
     line2: 'your next',
     line3Outlined: 'conversation',
-    italicQuote: `Schedule a consultation with the ${COMPANY.brandName} team and explore how disciplined advisory can support your financial goals — from our Pune headquarters or any of our Maharashtra offices.`,
+    italicQuote: `Schedule a consultation with the ${COMPANY.brandName} team and explore how disciplined advisory can support your financial goals — from any of our Maharashtra offices.`,
     buttonText: 'Book Consultation',
     buttonLink: '/contact',
   },

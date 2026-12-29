@@ -18,7 +18,7 @@ export const HOME_TESTIMONIALS: Testimonial[] = [
     quote:
       'One Capital eliminated 22 overlapping mutual funds from my portfolio and consolidated everything into a focused equity PMS held directly in my Demat. Their quarterly reviews give me complete transparency on performance.',
     client: 'Senior Tech Executive',
-    role: 'Pune (HNW Portfolio)',
+    role: 'HNW Portfolio',
     category: 'PMS & Asset Consolidation',
   },
   {

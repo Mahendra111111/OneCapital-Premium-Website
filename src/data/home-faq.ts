@@ -87,7 +87,7 @@ export const HOME_FAQ_CATEGORIES: FAQCategory[] = [
         id: 'faq-founder-family',
         question: 'Do you support multi-generational family wealth and business founders?',
         answer:
-          'Yes. We regularly assist startup founders post-liquidity events and family business owners with liquidity planning, estate continuity, and multi-entity wealth management across our Pune, Mumbai, Kolhapur, and Nashik offices.',
+          'Yes. We regularly assist startup founders post-liquidity events and family business owners with liquidity planning, estate continuity, and multi-entity wealth management across our Pune, Mumbai, Kolhapur, Nashik, and Nagpur offices.',
       },
     ],
   },

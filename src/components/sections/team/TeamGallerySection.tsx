@@ -22,8 +22,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'office-celebration',
     image: '/images/gallery/office-celebration.jpg',
     tag: 'Headquarters',
-    title: 'Pune Headquarters',
-    caption: `Collaborative moments from ${COMPANY.brandName}'s Pune headquarters — where advisory, research, and client conversations come together.`,
+    title: 'Advisory Floor',
+    caption: `Collaborative moments from ${COMPANY.brandName} — where advisory, research, and client conversations come together.`,
   },
   {
     id: 'research-strategy-desk',
@@ -37,7 +37,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     image: '/images/gallery/wealth-headquarters.jpg',
     tag: 'Regional Reach',
     title: 'Regional Presence',
-    caption: `Serving clients across Maharashtra from ${COMPANY.hqCity} headquarters and offices in Mumbai, Kolhapur, and Nashik.`,
+    caption: `Serving clients across Maharashtra from offices in Pune, Mumbai, Kolhapur, Nashik, and Nagpur.`,
   },
 ];
 

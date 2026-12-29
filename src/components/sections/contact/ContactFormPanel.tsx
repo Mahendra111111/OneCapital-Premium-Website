@@ -75,6 +75,18 @@ export function ContactFormPanel() {
               />
 
               <InputField
+                id="phone"
+                name="phone"
+                label="Mobile Number"
+                type="tel"
+                required
+                autoComplete="tel"
+                inputMode="tel"
+                className="tabular-nums"
+                placeholder={CONTACT_FORM_PLACEHOLDERS.phone}
+              />
+
+              <InputField
                 id="email"
                 name="email"
                 label="Email ID"
@@ -85,27 +97,15 @@ export function ContactFormPanel() {
                 placeholder={CONTACT_FORM_PLACEHOLDERS.email}
               />
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-                <InputField
-                  id="phone"
-                  name="phone"
-                  label="Mobile Number"
-                  type="tel"
-                  autoComplete="tel"
-                  inputMode="tel"
-                  className="tabular-nums"
-                  placeholder={CONTACT_FORM_PLACEHOLDERS.phone}
-                />
-                <SelectField
-                  id="interest"
-                  name="interest"
-                  label="Primary Interest"
-                  required
-                  defaultValue=""
-                  placeholder={CONTACT_FORM_PLACEHOLDERS.interest}
-                  options={CONTACT_INTEREST_OPTIONS}
-                />
-              </div>
+              <SelectField
+                id="interest"
+                name="interest"
+                label="Primary Interest"
+                required
+                defaultValue=""
+                placeholder={CONTACT_FORM_PLACEHOLDERS.interest}
+                options={CONTACT_INTEREST_OPTIONS}
+              />
 
               <TextareaField
                 id="message"

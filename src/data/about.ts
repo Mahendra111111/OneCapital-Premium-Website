@@ -5,22 +5,22 @@ export const ABOUT_PAGE = {
   documentTitle: `About Us | ${COMPANY.brandName}`,
 
   seo: {
-    title: 'About OneCapital | Financial Services Company in Pune',
+    title: 'About OneCapital | Financial Services Company',
     description:
-      'Get to know OneCapital, a financial services company in Pune offering capital strategy, portfolio management and wealth management solutions to support informed financial decisions.',
+      'Get to know OneCapital, a financial services company offering Capital Market Strategy, portfolio management and wealth management solutions to support informed financial decisions.',
     keywords: [
-      'wealth management firm Pune',
+      'wealth management firm',
       'investment advisory Maharashtra',
       'One Capital Investment',
       'portfolio management mutual funds',
-      'wealth planning Pune',
+      'wealth planning',
       COMPANY.brandName,
     ],
   },
 
   hero: {
     line1: `About ${COMPANY.brandName}`,
-    description: `A ${COMPANY.hqCity}-rooted wealth partner for individuals, families, and businesses — research-led advisory, portfolio stewardship, and long-term planning with clarity and discipline.`,
+    description: `A wealth partner for individuals, families, and businesses — research-led advisory, portfolio stewardship, and long-term planning with clarity and discipline.`,
   },
 
   story: {
@@ -28,10 +28,10 @@ export const ABOUT_PAGE = {
     headingLine1: 'Wealth planned around your life.',
     headingLine2: '',
     imageSrc: '/images/about-story.jpg',
-    imageAlt: `${COMPANY.brandName} advisory workspace — ${COMPANY.hqCity} headquarters`,
-    lead: `Founded in ${COMPANY.foundedYear}, ${COMPANY.legalName} is a ${COMPANY.hqCity}-based wealth management and investment advisory firm. We partner with individuals, families, and businesses to design capital plans around real goals — then implement them with research, suitability, and ongoing stewardship.`,
-    approach: `The work is three disciplines inside investment advisory: capital strategy, portfolio management, and wealth management. The products run from mutual funds and PMS to AIFs, equity, and options baskets.`,
-    bridge: `From our ${COMPANY.hqCity} headquarters and offices in Mumbai, Kolhapur, and Nashik — and through ${COMPANY.domain} — clients get transparent advisory, consolidated clarity on what they own, and a consistent review cadence across market cycles.`,
+    imageAlt: `${COMPANY.brandName} advisory workspace`,
+    lead: `Founded in ${COMPANY.foundedYear}, ${COMPANY.legalName} is a wealth management and investment advisory firm. We partner with individuals, families, and businesses to design capital plans around real goals — then implement them with research, suitability, and ongoing stewardship.`,
+    approach: `The work is three disciplines inside investment advisory: Capital Market Strategy, portfolio management, and wealth management. The products run from mutual funds and PMS to AIFs, equity, and options baskets.`,
+    bridge: `From offices in ${COMPANY.officeCitiesPhrase} — and through ${COMPANY.domain} — clients get transparent advisory, consolidated clarity on what they own, and a consistent review cadence across market cycles.`,
     presence: `Local access across Maharashtra. Institutional discipline in every conversation.`,
     /** Single centered paragraph with inline scroll-reveal images. */
     revealParagraph: [
@@ -39,7 +39,7 @@ export const ABOUT_PAGE = {
       {
         type: 'image',
         src: '/images/about-story.jpg',
-        alt: 'OneCapital Pune advisory workspace',
+        alt: 'OneCapital advisory workspace',
       },
       { type: 'text', value: 'disciplined wealth' },
       {
@@ -59,7 +59,7 @@ export const ABOUT_PAGE = {
         src: '/images/gallery/executive-client-meeting.jpg',
         alt: 'Client advisory session',
       },
-      { type: 'text', value: 'across Pune, Mumbai,' },
+      { type: 'text', value: 'across Pune, Mumbai, Nagpur,' },
       {
         type: 'image',
         src: '/images/gallery/wealth-headquarters.jpg',
@@ -77,7 +77,7 @@ export const ABOUT_PAGE = {
     },
     vision: {
       title: 'Our Vision',
-      body: `To be Maharashtra's trusted wealth partner, rooted in ${COMPANY.hqCity} — known for research-informed solutions, clear reporting, and relationships that outlast a single market cycle.`,
+      body: `To be Maharashtra's trusted wealth partner — known for research-informed solutions, clear reporting, and relationships that outlast a single market cycle.`,
     },
   },
 

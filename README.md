@@ -9,7 +9,7 @@ This repository is the website only. It is not a trading terminal, a client port
 ## What a visitor can do
 
 - Read the firm’s story, approach, and team.
-- Walk through capital strategy, portfolio management, and wealth management.
+- Walk through Capital Market Strategy, portfolio management, and wealth management.
 - Open a product page for mutual funds, PMS and AIF, direct equity, equity baskets, options baskets, passive income, Nifty hedging, or investment advisory.
 - Use the SIP, lumpsum, step-up SIP, SWP, and goal calculators as illustrations.
 - Read insights and contact the firm.

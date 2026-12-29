@@ -34,7 +34,7 @@ function isMobileMap() {
   return window.matchMedia(MOBILE_MAP_QUERY).matches;
 }
 
-/** North to south: Nashik, Mumbai, Pune, Kolhapur. */
+/** North to south by map position. */
 function northToSouth(offices: OfficeLocation[]) {
   return [...offices].sort((a, b) => a.mapY - b.mapY || a.mapX - b.mapX);
 }
@@ -211,7 +211,7 @@ function OfficeMarkerItem({
         aria-hidden="true"
         className={cn(
           'pointer-events-none absolute z-20 hidden items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-mono tracking-wider transition-all duration-300 select-none sm:flex',
-          office.id === 'mumbai' || office.id === 'kolhapur'
+          office.id === 'mumbai' || office.id === 'kolhapur' || office.id === 'nagpur'
             ? 'right-full mr-2.5 top-1/2 -translate-y-1/2'
             : 'left-full ml-2.5 top-1/2 -translate-y-1/2',
           isHovered

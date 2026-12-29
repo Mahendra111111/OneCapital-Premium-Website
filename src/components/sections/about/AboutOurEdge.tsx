@@ -51,7 +51,7 @@ const BOTTOM_FEATURES: EdgeFeature[] = [
     title: 'Focused Expertise',
     subtitle: 'Advisory Practice',
     description:
-      'A Pune-based team focused on investment advisory, portfolio management, and long-term wealth planning.',
+      'A team focused on investment advisory, portfolio management, and long-term wealth planning.',
     icon: Briefcase,
   },
   {

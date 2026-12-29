@@ -61,12 +61,12 @@ export const SOLUTIONS_HUB = {
   documentTitle: `Our Products | ${COMPANY.brandName}`,
   seo: {
     title: `Our Products — Wealth Advisory & Portfolio Solutions | ${COMPANY.brandName}`,
-    description: `${COMPANY.brandName} in ${COMPANY.hqCity} offers mutual funds, PMS, AIF, equity, options baskets, and investment advisory. Capital strategy, portfolio management, and wealth management sit inside advisory. Research first, then the strategy.`,
+    description: `${COMPANY.brandName} offers mutual funds, PMS, AIF, equity, options baskets, and investment advisory. Capital Market Strategy, portfolio management, and wealth management sit inside advisory. Research first, then the strategy.`,
     keywords: [
       'wealth management advisory',
-      'portfolio management services Pune',
+      'portfolio management services India',
       'mutual funds India',
-      'capital strategy investment',
+      'Capital Market Strategy investment',
       'risk management wealth planning',
       'AIF mutual funds India',
       'One Capital Investment',
@@ -77,11 +77,11 @@ export const SOLUTIONS_HUB = {
     image: '/images/solutions/solutions-hub.jpg',
     line1: 'Planning, portfolios,',
     line2: 'and a clear review.',
-    description: `From ${COMPANY.hqCity}, we help individuals, families, and business owners plan goals, invest through mutual funds, PMS, and suitable alternatives, and review the portfolio with tax, liquidity, and nominations in view.`,
+    description: `We help individuals, families, and business owners plan goals, invest through mutual funds, PMS, and suitable alternatives, and review the portfolio with tax, liquidity, and nominations in view.`,
   },
   intro: {
     statement: 'Three services. One wealth relationship.',
-    body: 'Capital Strategy is the financial plan. Portfolio Management is where the money is invested. Wealth Management covers risk, cash, tax, and succession.',
+    body: 'Capital Market Strategy is the financial plan. Portfolio Management is where the money is invested. Wealth Management covers risk, cash, tax, and succession.',
   },
   trust: {
     eyebrow: 'How we work',
@@ -90,7 +90,7 @@ export const SOLUTIONS_HUB = {
       'Mutual funds via AMFI-registered distribution (ARN-verified)',
       'Portfolio pathways including PMS and AIFs where suitable',
       'Wealth planning and tax strategy integrated with investing',
-      `Local presence across ${COMPANY.hqCity}, Mumbai, Kolhapur & Nashik`,
+      `Local presence across ${COMPANY.officeCitiesPhrase}`,
     ],
   },
 } as const;
@@ -148,15 +148,13 @@ function buildDedicated(pillarId: string, config: DedicatedPageInput): SolutionD
 export const SOLUTION_DEDICATED_PAGES: Record<string, SolutionDedicatedConfig> = {
   'capital-strategy': buildDedicated('capital-strategy', {
     seo: {
-      title: 'Capital Strategy Services in Pune - Best Capital Strategist in Pune',
+      title: 'Capital Market Strategy Services | One Capital',
       description:
-        'Explore capital strategy services in Pune with OneCapital. Discover structured financial planning and capital allocation strategies aligned with your business and financial goals.',
+        'Explore Capital Market Strategy services with OneCapital. Discover structured financial planning and capital allocation strategies aligned with your business and financial goals.',
       keywords: [
         'Structured capital strategies',
         'capital strategist',
-        'capital strategist in pune',
         'capital strategist in India',
-        'capital advisor in pune',
         'capital advisor in India',
       ],
       serviceType: 'Investment advisory and capital allocation strategy',
@@ -245,9 +243,9 @@ export const SOLUTION_DEDICATED_PAGES: Record<string, SolutionDedicatedConfig> =
 
   'portfolio-management': buildDedicated('portfolio-management', {
     seo: {
-      title: 'Portfolio Management Services in Pune - Best Portfolio Management Advisor in Pune',
+      title: 'Portfolio Management Services | One Capital',
       description:
-        'Looking for portfolio management in Pune? OneCapital offers investment portfolio management solutions designed around your financial goals, investment preferences and risk appetite.',
+        'OneCapital offers investment portfolio management solutions designed around your financial goals, investment preferences and risk appetite.',
       keywords: [
         'portfolio management',
         'portfolio management services',
@@ -341,15 +339,15 @@ export const SOLUTION_DEDICATED_PAGES: Record<string, SolutionDedicatedConfig> =
 
   'wealth-management': buildDedicated('wealth-management', {
     seo: {
-      title: 'Top Wealth Management Services in Pune - Expert Wealth Management Advisor in Pune',
+      title: 'Wealth Management Services | One Capital',
       description:
-        "Plan your financial future with OneCapital's wealth management services in Pune. Explore personalised financial planning and investment solutions aligned with your goals.",
+        "Plan your financial future with OneCapital's wealth management services. Explore personalised financial planning and investment solutions aligned with your goals.",
       keywords: [
         'wealth management services',
         'wealth management companies',
         'wealth management companies in India',
-        'wealth management companies in Pune',
-        'wealth management firms in pune',
+        'wealth management companies in India',
+        'wealth management firms in India',
       ],
       serviceType: 'Risk management and wealth planning services',
     },

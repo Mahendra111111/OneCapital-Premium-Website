@@ -9,7 +9,7 @@
 ## Section Order (Top → Bottom)
 
 1. **HeroEditorial** (cinematic variant) — Full-bleed hero with background image, cinematic zoom, metrics
-2. **SolutionsOverviewSection** — Sticky card stack with 3 pillars (Capital Strategy, Portfolio Management, Wealth Management)
+2. **SolutionsOverviewSection** — Sticky card stack with 3 pillars (Capital Market Strategy, Portfolio Management, Wealth Management)
 3. **TestimonialsSection** — Auto-rotating client testimonials with scroll-driven light background transition
 4. **FAQSection** — Category-filtered accordion FAQ
 5. **OfficesPresenceSection** — India dot map + presence stats
@@ -274,7 +274,7 @@ const METRICS = [
 
 **Source:** `PILLAR_CARDS` constant in component
 
-1. **Capital Strategy**
+1. **Capital Market Strategy**
    - Title: "Your Partner in Long-Term Wealth Creation."
    - Href: `/solutions/capital-strategy`
    - Button: "Explore Strategic Allocation"
