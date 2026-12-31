@@ -3,7 +3,6 @@ import { Link, Navigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
-  Ban,
   BarChart3,
   CheckCircle2,
   Compass,
@@ -29,40 +28,40 @@ import { buildServiceJsonLd } from '@/src/lib/seo';
 // Exact Why Choose One Capital pillars from the blueprint - Clean Black & White with thin borders
 const WHY_CHOOSE_PILLARS = [
   {
-    icon: Ban,
-    title: 'Goals Before Products',
+    icon: PieChart,
+    title: 'Growth, stability, tax and parking',
     description:
-      'We begin with your goals and timeline before discussing any mutual fund scheme.',
+      'Funds for growth, stability, tax saving and short-term parking, matched to the job the money has to do.',
   },
   {
     icon: Compass,
-    title: 'Risk-Aware Choices',
+    title: 'Goal, time and risk',
     description:
-      "We consider your risk capacity and comfort alongside each scheme's risk profile.",
-  },
-  {
-    icon: Percent,
-    title: 'Research With Context',
-    description:
-      'We discuss fund objectives, holdings, costs and fit, not recent returns alone.',
+      'Choices matched to your goal, time and comfort with risk.',
   },
   {
     icon: BarChart3,
-    title: 'Clear Cost Discussion',
+    title: 'Tracking and reviews',
     description:
-      'Understand fees, expense ratios and plan options before making a decision.',
+      'Easy tracking and regular portfolio reviews.',
+  },
+  {
+    icon: Percent,
+    title: 'Step-up SIP',
+    description:
+      'Step-up SIP to grow your investment as your income grows.',
   },
   {
     icon: UserCheck,
-    title: 'Personal Conversations',
+    title: 'Best for',
     description:
-      'Ask questions, discuss concerns and understand the reasons behind each option.',
+      'First-time investors and long-term goal planners.',
   },
   {
     icon: ShieldCheck,
-    title: 'Reviews That Matter',
+    title: 'Remember',
     description:
-      'Revisit investments when your goals, circumstances or portfolio needs change.',
+      'Returns are market-linked and not guaranteed.',
   },
 ];
 
@@ -95,7 +94,6 @@ const APPROACH_STEPS = [
   },
 ];
 
-// Investment categories from the blueprint
 const CATEGORIES = [
   {
     name: 'Equity Funds',
@@ -147,13 +145,11 @@ export default function MutualFundsPage() {
 
   return (
     <div className="flex w-full flex-col bg-black text-white selection:bg-black selection:text-white">
-      {/* ─── HERO SECTION (One Capital Signature Black Canvas with Clean White/Black Nav Pill) ─── */}
-      <header className="relative border-b border-white/10 pt-[max(7.5rem,env(safe-area-inset-top))]">
-        <Container className="mx-auto w-full max-w-[1400px] px-6 pb-16 sm:px-8 lg:px-12 lg:pb-24">
+      <header className="relative overflow-hidden border-b border-white/10 pt-[max(7.5rem,env(safe-area-inset-top))] pb-16 sm:pb-20 lg:pb-28">
+        <Container className="relative z-10 mx-auto w-full max-w-[1400px] px-6 sm:px-8 lg:px-12">
           <ScrollFade>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <SolutionsBreadcrumb current="Mutual Funds" />
-              {/* Dezerv-style clean black & white pill button */}
               <Link
                 to="/"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-white/90 transition-all duration-300 hover:border-white hover:bg-white hover:text-black"
@@ -163,76 +159,37 @@ export default function MutualFundsPage() {
               </Link>
             </div>
 
-            <div className="mt-10 sm:mt-12 text-center max-w-4xl mx-auto">
-              <DisplayHeading className="text-white text-balance tracking-tight">
-                Mutual Funds
-              </DisplayHeading>
-              <p className="mt-6 text-base sm:text-lg md:text-xl font-light text-white/80 max-w-2xl mx-auto leading-relaxed">
-                Explore mutual fund investing with guidance grounded in your goals, risk profile and investment horizon.
-              </p>
-
-              <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
-                <Button to="/contact" variant="primary" size="md" arrow="right">
-                  Schedule Portfolio Review
-                </Button>
-                <Button to="#mutual-fund-calculator" variant="secondary" size="md">
-                  Explore SIP Calculator
-                </Button>
-              </div>
-            </div>
-          </ScrollFade>
-        </Container>
-      </header>
-
-      {/* ─── MAIN DEZERV-INSPIRED LIGHT SECTION (Off-White Backdrop, Pure White Cards, Black Typography, Thin Borders) ─── */}
-      <main className="relative w-full bg-black text-white">
-        {/* ─── SECTION 1: WHAT ARE MUTUAL FUNDS & INVESTMENT CATEGORIES ─── */}
-        <section className="relative border-b border-white/10 py-16 sm:py-20 lg:py-28">
-          <Container className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
-            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 items-start">
-              {/* Left Column: What are Mutual Funds */}
-              <ScrollFade className="lg:col-span-6">
-                <span className="inline-block text-xs font-mono uppercase tracking-[0.22em] font-medium text-[#757575]">
-                  Foundational Concept
-                </span>
-                <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
-                  Understanding Funds
-                </h2>
-                <p className="mt-6 font-sans text-base sm:text-lg font-normal leading-relaxed text-[#B3B3B3]">
-                  Mutual funds pool money from investors and invest it in securities according to a defined scheme objective. Professional fund managers make investment decisions within the scheme mandate. Returns are market-linked, and the value of your investment can rise or fall.
+            <div className="mt-12 grid items-start gap-12 sm:mt-16 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-5 lg:pt-4">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-white/80">
+                  Mutual Funds
                 </p>
-
-                <div className="mt-8 space-y-4 pt-6 border-t border-white/10">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#262626] text-white border border-white/10">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                    </div>
-                    <p className="text-sm font-normal text-[#B3B3B3]">
-                      <strong className="font-semibold text-white">Pooling:</strong> Investors participate in a professionally managed pool of assets.
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#262626] text-white border border-white/10">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                    </div>
-                    <p className="text-sm font-normal text-[#B3B3B3]">
-                      <strong className="font-semibold text-white">Market Risk:</strong> Returns are not assured; scheme risks and costs differ.
-                    </p>
-                  </div>
+                <DisplayHeading className="mt-5 text-balance text-4xl leading-[1.06] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[4rem]">
+                  Understanding Funds
+                </DisplayHeading>
+                <p className="mt-6 max-w-[42rem] font-sans text-base font-light leading-relaxed text-white/80 md:text-lg lg:text-xl">
+                  {product.opening}
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10">
+                  <Button to="/contact" variant="primary" size="md" arrow="right">
+                    Schedule Portfolio Review
+                  </Button>
+                  <Button to="#mutual-fund-calculator" variant="secondary" size="md">
+                    Explore SIP Calculator
+                  </Button>
                 </div>
-              </ScrollFade>
+              </div>
 
-              {/* Right Column: Investment Categories Card (Pure White Card with Thin Borders) */}
-              <ScrollFade className="lg:col-span-6" delay={0.15}>
-                <div className="relative rounded-3xl border border-white/10 bg-[#1D1D1D] p-6 text-white sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-white/20">
+              <div className="lg:col-span-7">
+                <div className="relative rounded-3xl border border-white/10 bg-[#1D1D1D] p-6 text-white shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-white/20 sm:p-8">
                   <div className="flex items-center gap-3 border-b border-white/10 pb-5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#262626] text-white border border-white/10">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#262626] text-white">
                       <PieChart className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-sans text-lg font-semibold text-white">
+                      <h2 className="font-sans text-lg font-semibold text-white">
                         Investment Categories
-                      </h3>
+                      </h2>
                       <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#757575]">
                         Core Portfolio Pillars
                       </p>
@@ -243,22 +200,20 @@ export default function MutualFundsPage() {
                     {CATEGORIES.map((category) => {
                       const content = (
                         <>
-                          <span className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-white transition-transform duration-300 group-hover:scale-y-110" />
-
-                          <div className="mt-0.5 ml-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-white border border-white/10">
+                          <span className="absolute bottom-3 left-0 top-3 w-1 rounded-r-full bg-white transition-transform duration-300 group-hover:scale-y-110" />
+                          <div className="ml-2 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white">
                             <CheckCircle2 className="h-4 w-4" />
                           </div>
-
                           <div className="flex-1 pr-2">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <h4 className="font-sans text-base font-semibold text-white">
+                              <h3 className="font-sans text-base font-semibold text-white">
                                 {category.name}
-                              </h4>
-                              <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-[0.12em] text-white/80 border border-white/10">
+                              </h3>
+                              <span className="rounded-full border border-white/10 bg-white/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-[0.12em] text-white/80">
                                 {category.tag}
                               </span>
                             </div>
-                            <p className="mt-1 text-sm font-normal text-[#B3B3B3] leading-relaxed">
+                            <p className="mt-1 text-sm font-normal leading-relaxed text-[#B3B3B3]">
                               {category.description}
                             </p>
                           </div>
@@ -266,7 +221,7 @@ export default function MutualFundsPage() {
                       );
 
                       const className =
-                        'group relative flex items-start gap-4 rounded-2xl border border-white/10 bg-[#262626] p-4 transition-all duration-300 hover:bg-[#2b2b2b] hover:border-white/20';
+                        'group relative flex items-start gap-4 rounded-2xl border border-white/10 bg-[#262626] p-4 transition-all duration-300 hover:border-white/20 hover:bg-[#2b2b2b]';
 
                       if ('href' in category && category.href) {
                         return (
@@ -284,10 +239,13 @@ export default function MutualFundsPage() {
                     })}
                   </div>
                 </div>
-              </ScrollFade>
+              </div>
             </div>
-          </Container>
-        </section>
+          </ScrollFade>
+        </Container>
+      </header>
+
+      <main className="relative w-full bg-black text-white">
 
         <TypesOfEquityFundsSection />
 
@@ -334,7 +292,7 @@ export default function MutualFundsPage() {
                 Guidance Beyond Fund Selection
               </h2>
               <p className="mt-4 font-sans text-base font-normal leading-relaxed text-[#B3B3B3]">
-                We start with your needs, explain the trade-offs and help you make informed mutual fund decisions.
+                {product.difference}
               </p>
             </ScrollFade>
 

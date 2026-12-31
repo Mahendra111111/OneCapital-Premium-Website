@@ -179,7 +179,7 @@ function diagramHeading(kind: StrategyDiagram['kind']): string {
     case 'stack':
       return 'The income path';
     case 'flow':
-      return 'The hedge path';
+      return 'The strategy path';
     default: {
       const exhaustive: never = kind;
       return exhaustive;

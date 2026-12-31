@@ -61,7 +61,7 @@ export const SOLUTIONS_HUB = {
   documentTitle: `Our Products | ${COMPANY.brandName}`,
   seo: {
     title: `Our Products — Wealth Advisory & Portfolio Solutions | ${COMPANY.brandName}`,
-    description: `${COMPANY.brandName} offers mutual funds, PMS, AIF, equity, options baskets, and investment advisory. Capital Market Strategy, portfolio management, and wealth management sit inside advisory. Research first, then the strategy.`,
+    description: `${COMPANY.brandName} offers mutual funds, PMS and AIF, direct equity, options baskets, passive income, the NIFTY Directional Strategy, and investment advisory. Each product page states who it is for and the risk to remember.`,
     keywords: [
       'wealth management advisory',
       'portfolio management services India',
@@ -77,7 +77,8 @@ export const SOLUTIONS_HUB = {
     image: '/images/solutions/solutions-hub.jpg',
     line1: 'Planning, portfolios,',
     line2: 'and a clear review.',
-    description: `We help individuals, families, and business owners plan goals, invest through mutual funds, PMS, and suitable alternatives, and review the portfolio with tax, liquidity, and nominations in view.`,
+    description:
+      'Seven products, each with a clear job. Mutual funds, PMS and AIF, direct equity, options baskets, passive income, the NIFTY Directional Strategy, and investment advisory. Each page says who it is for, what we do, and the risk to remember.',
   },
   intro: {
     statement: 'Three services. One wealth relationship.',

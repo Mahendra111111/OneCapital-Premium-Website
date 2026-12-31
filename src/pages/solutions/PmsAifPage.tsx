@@ -210,11 +210,11 @@ export default function PmsAifPage() {
                 </div>
 
                 <DisplayHeading className="mt-5 text-white tracking-tight text-balance text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.06]">
-                  Beyond Conventional Investing
+                  PMS and AIF
                 </DisplayHeading>
 
                 <BodyText className="mt-6 max-w-[42rem] text-base font-light leading-relaxed text-white/80 md:text-lg lg:text-xl">
-                  Explore professionally managed portfolios and alternative investments with guidance focused on suitability, transparency, risk and your long-term financial priorities.
+                  {page.opening}
                 </BodyText>
 
                 <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">

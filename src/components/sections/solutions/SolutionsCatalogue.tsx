@@ -86,10 +86,10 @@ export function SolutionsCatalogue() {
           <ScrollFade className="w-full">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#757575]">What we offer</p>
             <h2 className="mt-4 max-w-3xl font-sans text-[clamp(1.5rem,1rem+2vw,3rem)] font-medium leading-tight tracking-tight">
-              Six products. One research view.
+              Seven products. One research view.
             </h2>
             <p className="mt-5 max-w-2xl text-lg font-light leading-relaxed text-[#B3B3B3] md:text-xl">
-              Mutual funds, PMS, AIFs, equity, options baskets, and investment advisory. Research comes first. The product is chosen after the strategy.
+              Mutual funds, PMS and AIF, direct equity, options baskets, passive income, the NIFTY Directional Strategy, and investment advisory. Each page states who it is for and the risk to remember.
             </p>
           </ScrollFade>
           <div className="mt-16">
